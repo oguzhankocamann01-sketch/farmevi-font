@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Farmevi Sans Display önizleme</title>
+<meta name="claude:search" content="Interactive type specimen for Farmevi Sans Display, the custom game font. Type your own text, change size, spacing and background, browse every glyph, and see Turkish and English farm game screens set in the font. Wooden sign, sky and field colours. Also: font preview, type tester, glyph browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Farmevi Sans Display";src:url(data:font/woff2;base64,__WOFF2__) format("woff2");font-weight:400 900;font-display:block}
+:root{color-scheme:dark;--wood:#2e1a12;--wood2:#44281a;--plank:#6b3f24;--cream:#fff3d9;--gold:#ffc531;--leaf:#3f9a32;--leafd:#226b22;--sky:#8fd3f5;--ink:#2e1a12;--f:"Farmevi Sans Display",monospace;--ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--wood);color:var(--cream);font:16px/1.55 var(--ui);overflow-x:clip}
+h1,h2,h3,.f{font-family:var(--f);font-weight:400;font-synthesis:none;margin:0}
+h2{font-size:clamp(30px,5vw,46px);line-height:1.08}
+p{margin:0;max-width:66ch}
+.band{padding:clamp(36px,6vw,76px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto;display:grid;gap:24px}
+.light{background:var(--cream);color:var(--ink);color-scheme:light}
+.mid{background:var(--wood2)}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.light :focus-visible{outline-color:var(--leafd)}
+
+.hero{background:var(--sky);position:relative;display:block}
+.hero svg{display:block;width:100%;height:clamp(330px,52vw,600px)}
+.hero svg text{font-family:var(--f)}
+.facts{background:var(--leafd);padding:20px max(5vw,16px)}
+.facts .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:14px 32px}
+#status{font-size:19px;line-height:1.3}
+#status.bad{background:#b3201a;padding:12px;border-radius:10px}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:44px;padding:8px 16px;border:2px solid #a06a3c;background:transparent;border-radius:14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 28px}
+.ctl label{display:grid;gap:4px}
+.ctl output{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold)}
+#text{display:block;width:100%;min-height:240px;resize:vertical;border:0;border-radius:18px;padding:22px;font-family:var(--f);line-height:1.2;overflow-wrap:anywhere;background:#1d0f09;color:var(--cream)}
+#text.krem{background:var(--cream);color:var(--ink)}#text.beyaz{background:#fff;color:#111}#text.cim{background:var(--leaf);color:#fff}#text.gok{background:var(--sky);color:#17324a}
+#text.fx{color:#ffd548;-webkit-text-stroke:.09em #5a2b10;paint-order:stroke fill;text-shadow:0 .07em 0 #2b1207}
+
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr));gap:22px}
+.phone{border:7px solid #1a0e08;border-radius:30px;overflow:hidden;font-family:var(--f);background:linear-gradient(#8fd3f5 0 34%,#7cc043 34%);color:var(--cream);display:flex;flex-direction:column;min-height:540px;line-height:1.15}
+.hud{display:flex;gap:8px;padding:12px 10px;font-size:15px}
+.hud span{display:flex;align-items:center;gap:5px;background:var(--wood);border-radius:20px;padding:5px 11px 5px 5px}
+.hud svg{width:22px;height:22px}
+.sheet{margin:6px 10px 12px;flex:1;background:var(--plank);border:4px solid #9c6334;border-radius:20px;padding:0 10px 12px;display:flex;flex-direction:column;gap:9px}
+.sheet h3{align-self:center;background:var(--leaf);border:3px solid #dff0a8;border-radius:14px;padding:7px 20px;font-size:25px;margin-top:-10px;text-align:center}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:9px;align-items:center;background:var(--cream);color:var(--ink);border-radius:14px;padding:8px}
+.item svg{width:44px;height:44px}.item b{font-weight:400;font-size:17px;display:block}.item small{font-size:13px;color:#7a4a28}
+.buy{background:var(--leaf);color:#fff;border-radius:11px;padding:9px 10px;font-size:15px;box-shadow:0 3px 0 var(--leafd)}
+.cta{background:var(--gold);color:var(--ink);text-align:center;border-radius:16px;padding:13px 8px;font-size:23px;box-shadow:0 5px 0 #b9760a;margin-top:auto}
+.cta.g{background:var(--leaf);color:#fff;box-shadow:0 5px 0 var(--leafd)}
+.lvl{display:grid;justify-items:center;text-align:center;gap:10px;font-size:17px}
+.lvl .t{font-size:34px;color:#ffd548;-webkit-text-stroke:.14em #4a210c;paint-order:stroke fill;line-height:1.02}
+.lvl .star{position:relative;width:128px}.lvl .star svg{width:100%;display:block}.lvl .star i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:44px;color:#6a2f06;padding-top:10px}
+.rew{display:flex;gap:8px;width:100%}.rew span{flex:1;background:var(--wood);border-radius:14px;padding:8px 4px;display:grid;justify-items:center;gap:3px;font-size:18px}.rew svg{width:34px;height:34px}
+
+.two{display:grid;grid-template-columns:1fr 1fr}
+.two>div{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.two .big{font-size:clamp(38px,6.6vw,84px);line-height:1.04;overflow-wrap:break-word}
+.two .s{font-size:clamp(17px,2vw,22px);line-height:1.4;margin-top:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+
+.sizes{display:grid;gap:10px}
+.sizes div{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:baseline;border-top:1px solid #d9c096;padding-top:10px}
+.sizes p{font-family:var(--f);line-height:1.2;max-width:none;overflow-wrap:break-word}
+.scroll{overflow-x:auto;padding-bottom:10px}
+#dev{width:390px;container-type:inline-size;border:6px solid var(--ink);border-radius:22px;background:var(--leaf);color:#fff;font-family:var(--f);margin:auto;transition:width .2s}
+#dev div{padding:5cqi;display:grid;gap:3cqi;justify-items:start}
+#dev .a{font-size:clamp(28px,10cqi,64px);line-height:1.05}#dev .b{font-size:clamp(14px,4.2cqi,24px);line-height:1.35}#dev .c{background:var(--gold);color:var(--ink);padding:.5em 1em;border-radius:.6em;font-size:clamp(18px,5.4cqi,32px)}
+@media(prefers-reduced-motion:reduce){#dev{transition:none}}
+
+.gl{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.gl h3{font-size:19px;margin:20px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.grid button{font:30px/1 var(--f);height:58px;padding:0;border:0;border-radius:10px;background:var(--wood);color:var(--cream);cursor:pointer}
+.grid button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#ins{position:sticky;top:16px;background:var(--cream);color:var(--ink);border-radius:18px;padding:14px;display:grid;gap:6px}
+#ins svg{width:100%;height:auto;display:block}#ins svg text{font-family:var(--f)}
+#ins b{font-size:18px}
+@media(max-width:800px){.gl{grid-template-columns:1fr}#ins{order:-1;top:8px;grid-template-columns:150px 1fr;align-items:center;z-index:1;box-shadow:0 6px 18px #0008}}
+footer{font-size:14px;color:#e7cfa8}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="coin" viewBox="0 0 40 40"><circle cx="20" cy="21" r="17" fill="#b9760a"/><circle cx="20" cy="19" r="17" fill="#ffc531"/><circle cx="20" cy="19" r="11.5" fill="#ffdf7a"/><path d="M20 11c5 4 5 10 0 16-5-6-5-12 0-16" fill="#c98509"/></symbol>
+<symbol id="gem" viewBox="0 0 40 40"><path d="M11 7h18l8 10-17 18L3 17z" fill="#1f8fd6"/><path d="M11 7h18l-3 10H14z" fill="#a5e2ff"/><path d="M14 17h12l-6 18z" fill="#55bdf2"/></symbol>
+<symbol id="wheat" viewBox="0 0 40 40"><path d="M20 38V14" stroke="#a96b12" stroke-width="3"/><g fill="#f0ae1e"><path d="M20 2c4 4 4 8 0 12-4-4-4-8 0-12M20 18c0-6 4-8 9-8 0 6-4 9-9 8M20 18c0-6-4-8-9-8 0 6 4 9 9 8M20 27c0-6 4-8 9-8 0 6-4 9-9 8M20 27c0-6-4-8-9-8 0 6 4 9 9 8"/></g></symbol>
+<symbol id="carrot" viewBox="0 0 40 40"><path d="M27 13c-2-9 2-11 4-12 0 4 1 6 0 9 3-2 5-2 8-1-2 4-5 6-10 6" fill="#3f9a32"/><path d="M28 12c5 5 1 11-4 14L3 38l10-22c3-6 10-9 15-4" fill="#f47c20"/><path d="M14 17l6 4M10 26l5 3" stroke="#c9540b" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="egg" viewBox="0 0 40 40"><path d="M20 3c8 0 13 13 13 21a13 13 0 0 1-26 0C7 16 12 3 20 3" fill="#f3c795"/><path d="M19 7c-5 3-8 11-8 16" stroke="#fff0da" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="star" viewBox="0 0 100 96"><path d="M50 4l14 28 31 5-22 22 5 31-28-14-28 14 5-31L5 37l31-5z" fill="#ffc531" stroke="#b9760a" stroke-width="6" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="hero"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Çiftlik manzarası önünde Farmevi Sans Display tabelası">
+<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#4fb3ea"/><stop offset="1" stop-color="#c9ecfb"/></linearGradient><linearGradient id="wd" x2="0" y2="1"><stop stop-color="#7d4a2a"/><stop offset="1" stop-color="#55301b"/></linearGradient><linearGradient id="gd" x2="0" y2="1"><stop offset=".25" stop-color="#fffdf4"/><stop offset="1" stop-color="#ffc02a"/></linearGradient></defs>
+<path fill="url(#sk)" d="M0 0h1200v600H0z"/><g fill="#fff" opacity=".85"><ellipse cx="190" cy="90" rx="90" ry="26"/><ellipse cx="225" cy="68" rx="48" ry="30"/><ellipse cx="1010" cy="66" rx="100" ry="24"/><ellipse cx="970" cy="46" rx="44" ry="28"/></g>
+<path fill="#a5d977" d="M0 430C200 330 420 380 640 420S1040 330 1200 390v210H0z"/>
+<g><path fill="#b22a1e" d="M130 330l70-62 70 62v130H130z"/><path fill="#8c1d14" d="M225 288l45 42v130h-45z"/><path fill="#5b6b7a" d="M116 334l84-78 84 78-12 12-72-66-72 66z"/><path fill="#fff" d="M168 380h64v80h-64z"/><path fill="#b22a1e" d="M175 387h50v66h-50z"/><path stroke="#fff" stroke-width="6" d="M175 387l50 66m0-66l-50 66"/></g>
+<g><path fill="#f3ead9" d="M985 460l16-150h58l16 150z"/><path fill="#d9c8ab" d="M1035 310h24l16 150h-34z"/><path fill="#a3432a" d="M993 312l37-46 37 46z"/><g fill="#fff8e8" stroke="#8a5a34" stroke-width="5"><path d="M1024 296l-74-52 16-22 72 56zM1036 296l74-52-16-22-72 56zM1024 304l-74 52 16 22 72-56zM1036 304l74 52-16 22-72-56z"/></g><circle cx="1030" cy="300" r="11" fill="#6b3f24"/></g>
+<path fill="#6cb63c" d="M0 500c260-70 500-50 700-20s360-20 500-40v160H0z"/>
+<path fill="#4a2815" d="M400 380h34v220h-34zM766 380h34v220h-34z"/>
+<path fill="#3a1f11" d="M296 140h608l22 26-14 236-20 20H308l-20-18-14-240z"/><path fill="url(#wd)" d="M296 128h608l22 26-14 236-20 20H308l-20-18-14-240z"/><g stroke="#4a2815" stroke-width="4"><path d="M284 222h634M288 316h624"/></g>
+<text x="600" y="276" text-anchor="middle" font-size="132" fill="url(#gd)" stroke="#3a1a0a" stroke-width="16" stroke-linejoin="round" paint-order="stroke">FARMEVİ</text>
+<path fill="#1c5a1d" d="M418 316h364l-16 34 16 36H418l16-36z"/><path fill="#3f9a32" d="M418 308h364l-16 34 16 36H418l16-36z"/><text x="600" y="359" text-anchor="middle" font-size="45" fill="#fff3d9">Sans Display</text>
+<g fill="#3f9a32"><path d="M0 600c10-60 30-90 60-110-10 40-10 70 0 110zM60 600c0-40 20-70 50-90-14 40-14 60-8 90zM1200 600c-10-60-30-90-60-110 10 40 10 70 0 110zM1140 600c0-40-20-70-50-90 14 40 14 60 8 90z"/></g>
+</svg></header>
+<div class="facts"><div class="in"><p id="status" class="f" role="status">Font denetleniyor…</p><p>FARMEVİ mobil oyunu için TOMGE. Büyük yazıların tümü bu fontla, küçük açıklamalar cihazınızın sistem fontuyla yazılmıştır.</p></div></div>
+
+<main>
+<section class="band"><div class="in">
+<h1 style="font-size:clamp(30px,5vw,46px);line-height:1.08">Kendi metnini yaz</h1>
+<textarea id="text" aria-label="Deneme metni" spellcheck="false">Hasat Et!
+Çiftliğini büyüt, ₺1.250 kazan
+Level Up!</textarea>
+<div class="ctl">
+<label><span>Boyut <output id="oS"></output></span><input id="size" type="range" min="10" max="180" value="56"></label>
+<label><span>Harf aralığı <output id="oT"></output></span><input id="track" type="range" min="-40" max="120" value="0"></label>
+<label><span>Satır aralığı <output id="oL"></output></span><input id="lead" type="range" min="90" max="180" value="120"></label></div>
+<div class="chips" id="bg" role="group" aria-label="Arka plan"></div>
+<div class="chips" id="opt" role="group" aria-label="Seçenekler"><button id="fx" aria-pressed="false">Oyun efekti (CSS)</button><button id="kern" aria-pressed="true">Kerning</button></div>
+<div class="chips" id="pre" role="group" aria-label="Hazır metinler"></div>
+<p>Oyun efektindeki renk, kontur ve gölge yalnızca bu sayfanın stilidir; font dosyası düz vektör harfler içerir.</p>
+</div></section>
+
+<section class="band mid"><div class="in"><h2>Oyun ekranlarında</h2><p>Türkçe ve İngilizce örnek arayüzler. Fiyatlar ve isimler örnektir.</p><div class="phones" id="phones"></div></div></section>
+
+<section class="two"><div class="light"><p class="f big">Bereketli Hasat</p><p class="f s">İneğini besle, sütünü topla, ağılı yükselt. Şanslı günlerde ödül iki katı!</p></div>
+<div style="background:#170c07"><p class="f big">Harvest Festival</p><p class="f s">Feed the cows, collect fresh eggs and upgrade your barn. Double rewards today!</p></div></section>
+
+<section class="band light"><div class="in"><h2>Küçük boyutlarda okunabilirlik</h2>
+<div class="sizes" id="sizes"></div>
+<h2 style="font-size:28px;margin-top:20px">Ekran genişliği</h2>
+<div class="chips" id="dw" role="group" aria-label="Ekran genişliği"></div>
+<div class="scroll"><div id="dev"><div><p class="a">Seviye Atladın!</p><p class="b">Yeni tarla açıldı. Buğday, havuç ve mısır ekebilirsin. Next goal: Level 13.</p><p class="c">Ödülü Al</p></div></div></div>
+</div></section>
+
+<section class="band mid"><div class="in"><h2>Tüm karakterler</h2><p>Bir karaktere dokunun; taban çizgisi, x yüksekliği ve büyük harf yüksekliğiyle birlikte büyür.</p>
+<div class="gl"><div id="glyphs"></div><aside id="ins" aria-live="polite"><svg viewBox="0 0 330 300"><g stroke="#c9a56b" stroke-width="1.5" stroke-dasharray="5 4"><path d="M0 74h330M0 116h330M0 235h330"/></g><text id="big" x="165" y="235" text-anchor="middle" font-size="230" fill="#2e1a12"></text></svg><div><b id="gn"></b><div id="gi"></div></div></aside></div></div></section>
+</main>
+<footer class="band"><div class="in"><p>Farmevi Sans Display, sürüm __VERSION__. __GLYPHS__ glif, __CODES__ Unicode karakteri. © 2026 TOMGE.</p></div></footer>
+
+<script>
+{
+const D=__DATA__;
+const $=i=>document.getElementById(i),F='"Farmevi Sans Display"';
+const ic=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+
+// Proof that the embedded font is what draws the page: compare the measured
+// width with the advance width computed from the font file at build time.
+document.fonts.load('100px '+F,'Ağ').then(l=>{
+  const c=document.createElement('canvas').getContext('2d');c.font='1000px '+F;
+  const w=c.measureText(D.probe).width,ok=l.length>0&&Math.abs(w-D.probeWidth)<4;
+  window.fontProof={loaded:l.length,measured:w,expected:D.probeWidth,ok};
+  $('status').textContent=ok?'Font yüklendi ve ölçümle doğrulandı':'Font yüklenemedi: gördüğünüz yazılar Farmevi Sans değil';
+  $('status').classList.toggle('bad',!ok);
+}).catch(()=>{$('status').textContent='Font yüklenemedi';$('status').classList.add('bad')});
+
+const T=$('text');let ground='koyu';
+const draw=()=>{T.style.fontSize=$('size').value+'px';T.style.letterSpacing=$('track').value/1000+'em';T.style.lineHeight=$('lead').value/100;
+  $('oS').textContent=$('size').value+' px';$('oT').textContent=$('track').value;$('oL').textContent=(+$('lead').value/100).toFixed(2);
+  T.style.fontKerning=$('kern').getAttribute('aria-pressed')==='true'?'normal':'none';
+  T.className=ground+($('fx').getAttribute('aria-pressed')==='true'?' fx':'')};
+for(const i of['size','track','lead'])$(i).addEventListener('input',draw);
+for(const i of['fx','kern'])$(i).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()});
+const G=[['koyu','Koyu ahşap'],['krem','Açık krem'],['beyaz','Beyaz'],['cim','Çim'],['gok','Gökyüzü']];
+$('bg').innerHTML=G.map(([k,n],i)=>`<button id="bg-${k}" data-k="${k}" aria-pressed="${!i}">${n}</button>`).join('');
+$('bg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ground=b.dataset.k;press($('bg'),b);draw()}});
+const P=['Market','Hasat Et','Seviye Atladın!','Harvest','Shop','Level Up!','ÇĞIİÖŞÜ çğıiöşü','₺1.250,99  $4.99  €3,49  £2','Pijamalı hasta yağız şoföre çabucak güvendi.','The quick brown fox jumps over the lazy dog.'];
+$('pre').innerHTML=P.map((t,i)=>`<button id="pre-${i}">${esc(t.length>24?t.slice(0,22)+'…':t)}</button>`).join('');
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.value=P[b.id.slice(4)];T.dispatchEvent(new Event('input',{bubbles:true}))}});
+if(innerWidth<600)$('size').value=38;
+draw();
+
+const L={tr:{shop:'Market',items:[['wheat','Buğday','Tohum ×10','120'],['carrot','Havuç','Tohum ×5','85'],['egg','Yumurta','Taze ×12','₺9,99'],['gem','Elmas','Kese ×50','₺49,90']],h:'Hasat Et',lv:'Seviye Atladın!',m:'Yeni bölge açıldı: Elma Bahçesi',r:'Ödüllerin',c:'Ödülü Al'},
+en:{shop:'Shop',items:[['wheat','Wheat','Seeds ×10','120'],['carrot','Carrot','Seeds ×5','85'],['egg','Eggs','Fresh ×12','$0.99'],['gem','Gems','Pouch ×50','$4.99']],h:'Harvest',lv:'Level Up!',m:'New area unlocked: Apple Orchard',r:'Your rewards',c:'Claim Reward'}};
+const hud=(a,b)=>`<div class="hud"><span>${ic('coin')}${a}</span><span>${ic('gem')}${b}</span></div>`;
+$('phones').innerHTML=['tr','en'].map(k=>{const t=L[k];return `<div class="phone" lang="${k}">${hud(k=='tr'?'12.480':'12,480','36')}<div class="sheet"><h3>${t.shop}</h3>${t.items.map(([i,n,s,p])=>`<div class="item">${ic(i)}<div><b>${n}</b><small>${s}</small></div><span class="buy">${p}</span></div>`).join('')}<div class="cta g">${t.h}</div></div></div>
+<div class="phone" lang="${k}">${hud(k=='tr'?'14.980':'14,980','41')}<div class="sheet"><div class="lvl"><div class="star">${ic('star').replace('<svg','<svg viewBox="0 0 100 96"')}<i>12</i></div><div class="t">${t.lv}</div><div>${t.m}</div><div>${t.r}</div><div class="rew"><span>${ic('coin')}+2500</span><span>${ic('gem')}+5</span><span>${ic('wheat')}×20</span></div></div><div class="cta">${t.c}</div></div></div>`}).join('');
+
+$('sizes').innerHTML=[11,12,14,16,20,28,40].map(s=>`<div><span>${s} px</span><p style="font-size:${s}px">${s<28?'Günlük görev: 3 yumurta topla, ₺50 kazan. Collect 3 eggs and earn 50 coins.':s<40?'Iıİi lL1 O0 5S 8B — ığüşöç':'Çiftlik Pazarı'}</p></div>`).join('');
+$('dw').innerHTML=[320,390,600,820].map(w=>`<button id="dw-${w}" aria-pressed="${w==390}" style="border-color:#8a5a34">${w} px</button>`).join('');
+$('dw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){press($('dw'),b);$('dev').style.width=b.id.slice(3)+'px'}});
+
+$('glyphs').innerHTML=D.groups.map(([n,c])=>`<h3>${n}</h3><div class="grid">${c.map(u=>`<button data-u="${u}" aria-pressed="false" aria-label="U+${u.toString(16).toUpperCase().padStart(4,'0')}">&#${u};</button>`).join('')}</div>`).join('');
+const show=b=>{press($('glyphs'),b);const u=+b.dataset.u;$('big').textContent=String.fromCodePoint(u);$('gn').textContent='U+'+u.toString(16).toUpperCase().padStart(4,'0');$('gi').textContent=`Genişlik ${D.adv[u]} birim`};
+$('glyphs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b)});
+show($('glyphs').querySelector('[data-u="286"]'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['text','size','track','lead'],t={};addEventListener('input',e=>{if(ids.includes(e.target.id)){t[e.target.id]=1;h?.snapshot(()=>ids.filter(i=>t[i]).map(i=>[i,$(i).value]))}},true);h?.ready(d=>{if(Array.isArray(d))for(const[i,v]of d)if(ids.includes(i)){$(i).value=v;$(i).dispatchEvent(new Event('input',{bubbles:true}))}})</script>
+</body></html>
