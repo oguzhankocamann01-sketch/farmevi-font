@@ -43,10 +43,10 @@ Durum: **dört ağırlık da onaylandı** (24 Aralık 2026).
 
 ## Kalan sınırlar
 
-1. **İsim riski.** Web aramasında "Farmevi" adlı font, oyun veya marka bulunmadı. Ancak ABD'de tescilli **FARMVILLE** oyun markası (kayıt no 3861880, trademark.justia.com) hem isim hem konu olarak yakın. Yayından önce marka vekiline danışın; TÜRKPATENT ve WIPO sorguları yapılmadı.
+1. **İsim.** Web aramasında "Farmevi" adlı font, oyun veya marka bulunmadı. Proje sahibi 24 Aralık 2026'da isim benzerliği görmediğini bildirdi. TÜRKPATENT ve WIPO sorguları yapılmadı.
 2. **Benzerlik taraması ticari fontları kapsamaz.**
 3. **Küçük boyut.** 10–12 px'te Regular veya Medium kullanın; Display okunur ama yoğundur. 10 px altı önerilmez.
 4. **Onaylı görselden bilinçli farklar:** kıvrımlı l ve tabanlı 1.
 5. **Gerçek cihaz ve oyun motoru** denemesi bu ortamda yapılamadı.
 
-Telif ve lisans satırları "TOMGE, tüm hakları saklı" olarak yazıldı; metni TOMGE'nin onaylaması gerekir.
+Telif ve lisans satırları "TOMGE, tüm hakları saklı"; metin 24 Aralık 2026'da onaylandı.
