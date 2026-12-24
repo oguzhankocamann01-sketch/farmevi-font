@@ -1,6 +1,6 @@
-# Farmevi Sans Display 1.000: üretim raporu
+# Farmevi Sans Display 1.100: üretim raporu
 
-Durum: **onay bekliyor.**
+Durum: **tasarım onaylandı** (24 Aralık 2026). 1.100 sürümünde küçük l harfine alt kıvrım eklendi.
 
 ## Üretilenler
 
@@ -27,7 +27,7 @@ Durum: **onay bekliyor.**
 
 ## Bilinen kusurlar ve sınırlar
 
-1. **I ve l benzer.** Onaylı görseldeki gibi ikisi de düz gövde; yalnızca yükseklik ve üst eğim farkı var. İstenirse l harfine alt kıvrım eklenebilir.
+1. **Küçük l onaylı görselden farklı.** I ve ı ile karışmaması için alt kıvrım eklendi (1.100, onaylı değişiklik).
 2. **1 rakamının çevresi geniş.** Eşit genişliğin bedeli; "11:11" gibi dizilerde görünür. ₺1, $1, €1 ve £1 için düzeltildi.
 3. **12 px altı uygun değil.** Kalın yapı nedeniyle a, e, 8, & içleri kapanmaya başlar. Uzun metin için ileride Regular/Medium gerekir.
 4. **&, @ ve şapkalı harfler** (Â, Î) alfabenin geri kalanından daha ağır veya sıkışık durur; ikinci turda inceltilebilir.

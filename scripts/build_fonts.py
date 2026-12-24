@@ -26,7 +26,7 @@ import glyphs as G  # noqa: E402
 import kerning  # noqa: E402
 
 UPM, ASCENT, DESCENT = 1000, 960, -240
-VERSION = "1.000"
+VERSION = "1.100"
 FAMILY, STYLE = "Farmevi Sans", "Display"
 FULL, PS = "Farmevi Sans Display", "FarmeviSans-Display"
 FILE = "FarmeviSans-Display"

@@ -16,7 +16,7 @@
 | 820px: font yüklendi, ölçüm eşleşti | ✅ | ölçülen 15550.0, dosyadan 15550 |
 | 820px: yatay taşma yok | ✅ |  |
 | 820px: konsol hatası yok | ✅ |  |
-| 820px: örnek yazıların tamamı gömülü fontla çizildi | ✅ | 1650 glif; sistem fontu: 0  |
+| 820px: örnek yazıların tamamı gömülü fontla çizildi | ✅ | 1648 glif; sistem fontu: 0  |
 | 1366px: font yüklendi, ölçüm eşleşti | ✅ | ölçülen 15550.0, dosyadan 15550 |
 | 1366px: yatay taşma yok | ✅ |  |
 | 1366px: konsol hatası yok | ✅ |  |

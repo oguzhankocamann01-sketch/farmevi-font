@@ -6,11 +6,11 @@ Glif: 170 · Kod noktası: 174
 
 | Grup | Test | Sonuç | Ayrıntı |
 |---|---|---|---|
-| Dosya | TTF imzası gerçek | ✅ | 33884 bayt |
+| Dosya | TTF imzası gerçek | ✅ | 34016 bayt |
 | Dosya | TTF OpenType Sanitizer (tarayıcı filtresi) | ✅ |  |
-| Dosya | OTF imzası gerçek | ✅ | 27580 bayt |
+| Dosya | OTF imzası gerçek | ✅ | 27692 bayt |
 | Dosya | OTF OpenType Sanitizer (tarayıcı filtresi) | ✅ |  |
-| Dosya | WOFF2 imzası gerçek | ✅ | 12240 bayt |
+| Dosya | WOFF2 imzası gerçek | ✅ | 12340 bayt |
 | Dosya | WOFF2 OpenType Sanitizer (tarayıcı filtresi) | ✅ |  |
 | Karakter · ttf | İngilizce A-Z, a-z | ✅ | 52 karakter |
 | Karakter · ttf | Türkçe | ✅ | 14 karakter |
@@ -88,6 +88,6 @@ Glif: 170 · Kod noktası: 174
 
 ## SHA-256
 
-- `FarmeviSans-Display.ttf`: `9449bf7d8ba4e63ed8549afd9db98b423c386274b7dfeba8ceaefbd1c939aff5`
-- `FarmeviSans-Display.otf`: `1baf614ff11461165612ed6aef9ae79943bcab2d382e889c9f5a375ff893f1b0`
-- `FarmeviSans-Display.woff2`: `1f4f94cafceb573558f2046b092425453095848c45f33a9c34fa6afaf876403b`
+- `FarmeviSans-Display.ttf`: `51f0b30fc3416f1e56135e69787a8d4fe480696f3e0a855a1098f4bd9390f8a8`
+- `FarmeviSans-Display.otf`: `e344b81f241789f491da98a1a1e84df9df3efd43bb84adaf342f90acc56eff54`
+- `FarmeviSans-Display.woff2`: `9a2ea94f3be72d9ff18cd256e615f3d12fc9817cf55a8027df7b46c05576c800`

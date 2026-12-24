@@ -14,7 +14,7 @@ CLASSES = {
     "U": "U Udieresis Ucircumflex", "V": "V", "W": "W", "X": "X", "Y": "Y", "Z": "Z",
     "a": "a acircumflex adieresis", "b": "b o p odieresis ocircumflex", "c": "c ccedilla",
     "e": "e ecircumflex edieresis eacute", "f": "f", "g": "g gbreve", "n": "h m n",
-    "d": "d", "q": "q", "i": "dotlessi u i l udieresis ucircumflex", "k": "k", "r": "r",
+    "d": "d", "q": "q", "i": "dotlessi u i udieresis ucircumflex", "l": "l", "k": "k", "r": "r",
     "s": "s scedilla", "t": "t", "v": "v w", "y": "y", "x": "x", "z": "z",
     "period": "period comma ellipsis", "hyphen": "hyphen endash emdash",
     "quote": "quoteright quotedblright", "quotel": "quoteleft quotedblleft", "slash": "slash",
