@@ -1,9 +1,11 @@
-"""Farmevi Sans Display: every letterform, drawn from scratch.
+"""Farmevi Sans, Display master: every letterform, drawn from scratch.
 
 Coordinates are font units (1000/em). Horizontal position inside a drawing
-is free: side bearings are set from the table at the end of each group.
+is free: side bearings come with each g() call. master_regular.py issues the
+same calls in the same order; keep the two files in step.
 """
-from geom import (disc, flip, minus, move, oval, path, poly, rect, rot180,
+import tape
+from tape import (disc, flip, minus, move, oval, path, poly, rect, rot180,
                   scale, soften, stroke, union, xf)
 
 CAP, XH, ASC, OS = 700, 520, 748, 12
@@ -11,12 +13,11 @@ V, H = 186, 148          # capital stem / bar
 v, h = 168, 126          # lowercase stem / bar
 SL = 14                  # carved slant on terminals and stem heads
 
-GLYPHS = {}              # name -> (shape, lsb, rsb | None, fixed advance | None)
+GLYPHS = tape.State.glyphs
 
 
 def g(name, lsb, rsb, *shapes, r=30, r_in=9, width=None, raw=False):
-    shape = union(*shapes)
-    GLYPHS[name] = (shape if raw else soften(shape, r, r_in), lsb, rsb, width)
+    tape.glyph(name, shapes, lsb, rsb, width, r, r_in, raw)
 
 
 # ================================================================ capitals
@@ -90,10 +91,6 @@ def lstem(x=0, y0=0, y1=XH, w=v):
 ARCH = [(112, 296, 78, 104), (308, 468, 0, 128), (474, 290, 270, v), (474, 0, 270, v)]
 BOWL = oval(76, -OS, 578, XH + OS)
 EYE = oval(169, 114, 408, 406)
-
-
-def right_bowl(dx=0):
-    return move(BOWL, dx), move(EYE, dx)
 
 
 g("a", 28, 50,
@@ -259,7 +256,6 @@ m_("notequal", EQ, poly((110, 60), (242, 60), (390, 600), (258, 600)))
 LT = poly((0, MC - 58), (0, MC + 58), (500, MC + 262), (500, MC + 112), (196, MC), (500, MC - 112), (500, MC - 262))
 m_("less", LT)
 m_("greater", flip(LT, 250))
-LE = union(move(scale(LT, 1, 0, 0), 0, 74), rect(0, 0, 500, 118))
 LE = union(xf(LT, d=.86, f=150), rect(0, 0, 500, 122))
 m_("lessequal", LE)
 m_("greaterequal", flip(LE, 250))
@@ -277,7 +273,6 @@ def cur(name, *shp, **k):
     g(name, None, None, *shp, width=TAB + 24, **k)
 
 
-LB = poly((0, 262), (0, 372), (430, 520), (430, 410))
 cur("uni20BA", stroke((186, 700, 270, 172), (186, 240, 270, 172), (316, 66, 0, 142), (508, 318, 86, 164)),
     poly((0, 240), (0, 344), (430, 484), (430, 380)), poly((0, 402), (0, 506), (430, 646), (430, 542)), r=22)
 cur("Euro", stroke((544, 572, 134, 138), (392, 640, 180, 144), (164, 350, 270, 176), (392, 60, 0, 144), (550, 126, 48, 138)),
@@ -311,34 +306,4 @@ for k, s in MARK.items():
     g(k, 30, 30, s, raw=True)
 
 
-def acc(name, base, mark, dx=0, dy=None, pad=0):
-    """Precomposed letter keeping the base letter's spacing."""
-    shp, lsb, rsb, _ = GLYPHS[base]
-    from geom import bounds
-    x0, _, x1, _ = bounds(shp)
-    up = base[0].isupper()
-    if dy is None:
-        dy = 0 if mark == "cedilla" else (LIFT if up else 0)
-    m = move(MARK[mark], (x0 + x1) / 2 + dx, dy)
-    ACCENTED[name] = (union(shp, m) if mark == "cedilla" else shp + m, base, pad)
-
-
-ACCENTED = {}
-acc("Ccedilla", "C", "cedilla", 26)
-acc("ccedilla", "c", "cedilla", 20)
-acc("Scedilla", "S", "cedilla", 6)
-acc("scedilla", "s", "cedilla", 4)
-acc("Gbreve", "G", "breve", 14)
-acc("gbreve", "g", "breve", 0)
-acc("Idotaccent", "I", "dotaccent", 0, 176)
-for b in "OUAE":
-    acc(b + "dieresis", b, "dieresis")
-for b in "ouae":
-    acc(b + "dieresis", b, "dieresis")
-for b in "AIUEO":
-    acc(b + "circumflex", b, "circumflex", pad=30 if b == "I" else 0)
-for b in "aueo":
-    acc(b + "circumflex", b, "circumflex")
-acc("icircumflex", "dotlessi", "circumflex", pad=46)
-acc("Eacute", "E", "acute")
-acc("eacute", "e", "acute")
+tape.accents(MARK, LIFT, (176, 46, 30))

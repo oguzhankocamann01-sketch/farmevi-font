@@ -8,6 +8,8 @@ import json
 import subprocess
 import sys
 import unicodedata
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import ots
@@ -21,7 +23,13 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = {k: ROOT / "fonts" / k / f"FarmeviSans-Display.{k}" for k in ("ttf", "otf", "woff2")}
+STYLES = {"Regular": 400, "Medium": 500, "Bold": 700, "Display": 800}
+
+
+def files(style):
+    return {k: ROOT / "fonts" / k / f"FarmeviSans-{style}.{k}" for k in ("ttf", "otf", "woff2")}
+
+
 REQUIRED = {
     "İngilizce A-Z, a-z": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
     "Türkçe": "ÇĞIİÖŞÜçğıiöşü", "Düzeltme işaretli": "ÂÎÛâîû", "Rakamlar": "0123456789",
@@ -31,8 +39,11 @@ REQUIRED = {
 RESULTS = []
 
 
+STYLE = ["Aile"]
+
+
 def check(group, name, ok, detail=""):
-    RESULTS.append(dict(group=group, name=name, ok=bool(ok), detail=str(detail)))
+    RESULTS.append(dict(style=STYLE[0], group=group, name=name, ok=bool(ok), detail=str(detail)))
 
 
 class Contours(BasePen):
@@ -121,7 +132,9 @@ def glyph_raster(fnt, ch):
     return im.tobytes()
 
 
-def main():
+def test_style(style):
+    STYLE[0] = style
+    FILES = files(style)
     fonts = {}
     for kind, path in FILES.items():
         raw = path.read_bytes()
@@ -199,11 +212,15 @@ def main():
     rnd = {n: b(n)[1] for n in "COQSUoecs" if n != "Q"}
     check("Metrik · ortak", "Yuvarlak harfler optik taşmalı (-8…-16)", all(-16 <= v <= -8 for v in rnd.values()), rnd)
 
-    want = {1: "Farmevi Sans Display", 2: "Regular", 4: "Farmevi Sans Display", 6: "FarmeviSans-Display", 8: "TOMGE", 9: "TOMGE",
-            16: "Farmevi Sans", 17: "Display"}
+    linked = style in ("Regular", "Bold")
+    want = {1: "Farmevi Sans" if linked else f"Farmevi Sans {style}", 2: style if linked else "Regular", 4: f"Farmevi Sans {style}",
+            6: f"FarmeviSans-{style}", 8: "TOMGE", 9: "TOMGE", 16: None if linked else "Farmevi Sans", 17: None if linked else style}
     for kind, f in fonts.items():
         got = {k: f["name"].getDebugName(k) for k in want}
         check(f"Metadata · {kind}", "Aile, üretici ve tasarımcı adları", got == want, got)
+        o = f["OS/2"]
+        check(f"Metadata · {kind}", "Ağırlık değeri ve kalın bayrakları", o.usWeightClass == STYLES[style]
+              and bool(o.fsSelection & 0x20) == bool(f["head"].macStyle & 1) == (style == "Bold"), o.usWeightClass)
         check(f"Metadata · {kind}", "Telif satırında TOMGE", "TOMGE" in f["name"].getDebugName(0))
         check(f"Metadata · {kind}", "Renk tablosu yok (COLR/SVG/CBDT/sbix)", not {"COLR", "SVG ", "CBDT", "sbix"} & set(f.keys()))
 
@@ -224,7 +241,7 @@ def main():
     sys.path.insert(0, str(ROOT / "scripts"))
     import build_fonts
     import kerning
-    data = build_fonts.assemble()
+    data = build_fonts.assemble(style)
     prof = {n: kerning.profiles(s, w) for n, (s, w) in data.items() if s}
     up, low = "ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZÂÎÛ", "abcçdefgğhıijklmnoöpqrsştuüvwxyzâîû"
     tight, n = [], 0
@@ -239,22 +256,46 @@ def main():
                 tight.append(f"{L}{R}:{gap:.0f}")
     check("Aralık", f"{n} harf çiftinde çarpışma yok (en az 18 birim)", not tight, ", ".join(tight[:40]))
 
-    before = {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in FILES.items()}
+    return RESULTS
+
+
+def main():
+    with ProcessPoolExecutor(max_tasks_per_child=1, mp_context=get_context("spawn")) as ex:  # one process per weight
+        for res in ex.map(test_style, STYLES):
+            RESULTS.extend(res)
+    fam = {s: {k: TTFont(p) for k, p in files(s).items()} for s in STYLES}
+    STYLE[0] = "Aile"
+    ref = fam["Display"]["ttf"].getBestCmap()
+    check("Aile", "Dört ağırlık aynı karakterleri içeriyor", all(f["ttf"].getBestCmap() == ref for f in fam.values()), len(ref))
+    metric = {tuple(getattr(f["ttf"]["hhea"], k) for k in ("ascent", "descent", "lineGap")) for f in fam.values()}
+    check("Aile", "Dikey metrikler aynı (ağırlık değişince satır kaymaz)", len(metric) == 1, metric)
+    lighter = []
+    ink = {s: {n: abs(outline_area(f["otf"], n)) for n in ref.values()} for s, f in fam.items()}
+    for a, b in zip(list(STYLES), list(STYLES)[1:]):
+        lighter += [f"{a}/{b} {n}" for n in set(ref.values()) - {"space"} if ink[a][n] >= ink[b][n]]
+    check("Aile", "Her glif Regular → Medium → Bold → Display kalınlaşıyor", not lighter, lighter)
+
+    def digest():
+        return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for s in STYLES for p in files(s).values()}
+    before = digest()
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_fonts.py")], check=True, capture_output=True)
-    after = {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in FILES.items()}
+    after = digest()
     check("Üretim", "Yeniden derleme bayt bayt aynı", before == after)
 
     ok = sum(r["ok"] for r in RESULTS)
     lines = ["# Font test sonuçları", "", f"**{ok}/{len(RESULTS)} test geçti.** `python tests/test_fonts.py` ile üretildi.", "",
-             f"Glif: {len(fonts['ttf'].getGlyphOrder())} · Kod noktası: {len(ref)}", "", "| Grup | Test | Sonuç | Ayrıntı |", "|---|---|---|---|"]
-    lines += [f"| {r['group']} | {r['name']} | {'✅' if r['ok'] else '❌'} | {r['detail'].replace('|', '¦') if r['detail'] not in ('[]', 'set()', '{}') else ''} |" for r in RESULTS]
-    lines += ["", "## SHA-256", ""] + [f"- `{FILES[k].name}`: `{v}`" for k, v in after.items()]
+             f"Her ağırlıkta {len(fam['Display']['ttf'].getGlyphOrder())} glif, {len(ref)} kod noktası."]
+    for st in [*STYLES, "Aile"]:
+        lines += ["", f"## {st}", "", "| Grup | Test | Sonuç | Ayrıntı |", "|---|---|---|---|"]
+        lines += [f"| {r['group']} | {r['name']} | {'✅' if r['ok'] else '❌'} | {r['detail'].replace('|', '¦') if r['detail'] not in ('[]', 'set()', '{}') else ''} |"
+                  for r in RESULTS if r["style"] == st]
+    lines += ["", "## SHA-256", ""] + [f"- `{k}`: `{v}`" for k, v in after.items()]
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "test-results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (ROOT / "docs" / "test-results.json").write_text(json.dumps(RESULTS, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for r in RESULTS:
         if not r["ok"]:
-            print("FAIL", r["group"], "|", r["name"], "|", r["detail"][:600])
+            print("FAIL", r["style"], r["group"], "|", r["name"], "|", r["detail"][:600])
     print(f"{ok}/{len(RESULTS)} passed")
     return ok != len(RESULTS)
 

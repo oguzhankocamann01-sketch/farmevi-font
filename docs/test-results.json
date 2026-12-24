@@ -1,473 +1,2295 @@
 [
  {
+  "style": "Regular",
   "group": "Dosya",
   "name": "TTF imzası gerçek",
   "ok": true,
-  "detail": "34016 bayt"
+  "detail": "33104 bayt"
  },
  {
+  "style": "Regular",
   "group": "Dosya",
   "name": "TTF OpenType Sanitizer (tarayıcı filtresi)",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Dosya",
   "name": "OTF imzası gerçek",
   "ok": true,
-  "detail": "27692 bayt"
+  "detail": "27512 bayt"
  },
  {
+  "style": "Regular",
   "group": "Dosya",
   "name": "OTF OpenType Sanitizer (tarayıcı filtresi)",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Dosya",
   "name": "WOFF2 imzası gerçek",
   "ok": true,
-  "detail": "12340 bayt"
+  "detail": "11868 bayt"
  },
  {
+  "style": "Regular",
   "group": "Dosya",
   "name": "WOFF2 OpenType Sanitizer (tarayıcı filtresi)",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Karakter · ttf",
   "name": "İngilizce A-Z, a-z",
   "ok": true,
   "detail": "52 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · ttf",
   "name": "Türkçe",
   "ok": true,
   "detail": "14 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · ttf",
   "name": "Düzeltme işaretli",
   "ok": true,
   "detail": "6 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · ttf",
   "name": "Rakamlar",
   "ok": true,
   "detail": "10 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · ttf",
   "name": "Noktalama",
   "ok": true,
   "detail": "41 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · ttf",
   "name": "Para birimi",
   "ok": true,
   "detail": "4 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · ttf",
   "name": "Matematik",
   "ok": true,
   "detail": "19 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · otf",
   "name": "İngilizce A-Z, a-z",
   "ok": true,
   "detail": "52 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · otf",
   "name": "Türkçe",
   "ok": true,
   "detail": "14 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · otf",
   "name": "Düzeltme işaretli",
   "ok": true,
   "detail": "6 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · otf",
   "name": "Rakamlar",
   "ok": true,
   "detail": "10 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · otf",
   "name": "Noktalama",
   "ok": true,
   "detail": "41 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · otf",
   "name": "Para birimi",
   "ok": true,
   "detail": "4 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · otf",
   "name": "Matematik",
   "ok": true,
   "detail": "19 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · woff2",
   "name": "İngilizce A-Z, a-z",
   "ok": true,
   "detail": "52 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · woff2",
   "name": "Türkçe",
   "ok": true,
   "detail": "14 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · woff2",
   "name": "Düzeltme işaretli",
   "ok": true,
   "detail": "6 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · woff2",
   "name": "Rakamlar",
   "ok": true,
   "detail": "10 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · woff2",
   "name": "Noktalama",
   "ok": true,
   "detail": "41 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · woff2",
   "name": "Para birimi",
   "ok": true,
   "detail": "4 karakter"
  },
  {
+  "style": "Regular",
   "group": "Karakter · woff2",
   "name": "Matematik",
   "ok": true,
   "detail": "19 karakter"
  },
  {
+  "style": "Regular",
   "group": "Unicode",
   "name": "Üç format aynı eşleşmeyi taşıyor",
   "ok": true,
   "detail": "174 kod noktası"
  },
  {
+  "style": "Regular",
   "group": "Unicode",
   "name": "Glif adı ile kod noktası uyumlu",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Unicode",
   "name": "Türkçe kritik eşleşmeler (ı/i, I/İ, ğ, Ş, ₺)",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Unicode",
   "name": "Erişilemeyen glif yok",
   "ok": true,
   "detail": "set()"
  },
  {
+  "style": "Regular",
   "group": "Kontur · ttf",
   "name": "Boş glif yok",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · ttf",
   "name": "Tüm konturlar kapalı",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · ttf",
   "name": "Dejenere/yinelenen nokta yok",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · ttf",
   "name": "Çakışma veya kendini kesme yok",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · ttf",
   "name": "Kontur yönü doğru",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · otf",
   "name": "Boş glif yok",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · otf",
   "name": "Tüm konturlar kapalı",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · otf",
   "name": "Dejenere/yinelenen nokta yok",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · otf",
   "name": "Çakışma veya kendini kesme yok",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · otf",
   "name": "Kontur yönü doğru",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · otf",
   "name": "Koordinatlar tam sayı",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · karşılaştırma",
   "name": "TTF ve OTF aynı biçimler",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Kontur · karşılaştırma",
   "name": "TTF ve OTF aynı genişlikler",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Çizim",
   "name": "TTF FreeType: tüm karakterler görünür",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Çizim",
   "name": "TTF FreeType: birbirinin aynı karakter yok",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Çizim",
   "name": "OTF FreeType: tüm karakterler görünür",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Çizim",
   "name": "OTF FreeType: birbirinin aynı karakter yok",
   "ok": true,
   "detail": "[]"
  },
  {
+  "style": "Regular",
   "group": "Metrik · ttf",
   "name": "hhea = typo, satır boşluğu 0",
   "ok": true,
   "detail": "960/-240"
  },
  {
+  "style": "Regular",
   "group": "Metrik · ttf",
   "name": "Hiçbir glif satır kutusundan taşmıyor",
   "ok": true,
-  "detail": "en yüksek 946, en alçak -205"
+  "detail": "en yüksek 922, en alçak -192"
  },
  {
+  "style": "Regular",
   "group": "Metrik · ttf",
   "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Metrik · otf",
   "name": "hhea = typo, satır boşluğu 0",
   "ok": true,
   "detail": "960/-240"
  },
  {
+  "style": "Regular",
   "group": "Metrik · otf",
   "name": "Hiçbir glif satır kutusundan taşmıyor",
   "ok": true,
-  "detail": "en yüksek 946, en alçak -205"
+  "detail": "en yüksek 922, en alçak -192"
  },
  {
+  "style": "Regular",
   "group": "Metrik · otf",
   "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Metrik · woff2",
   "name": "hhea = typo, satır boşluğu 0",
   "ok": true,
   "detail": "960/-240"
  },
  {
+  "style": "Regular",
   "group": "Metrik · woff2",
   "name": "Hiçbir glif satır kutusundan taşmıyor",
   "ok": true,
-  "detail": "en yüksek 946, en alçak -205"
+  "detail": "en yüksek 922, en alçak -192"
  },
  {
+  "style": "Regular",
   "group": "Metrik · woff2",
   "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Metrik · ortak",
   "name": "Rakamlar eşit genişlikte (sayaç titremez)",
   "ok": true,
-  "detail": "616"
+  "detail": "576"
  },
  {
+  "style": "Regular",
   "group": "Metrik · ortak",
   "name": "Düz harfler taban çizgisinde (y=0)",
   "ok": true,
   "detail": "{}"
  },
  {
+  "style": "Regular",
   "group": "Metrik · ortak",
   "name": "Yuvarlak harfler optik taşmalı (-8…-16)",
   "ok": true,
   "detail": "{'C': -12, 'O': -12, 'S': -12, 'U': -12, 'o': -12, 'e': -12, 'c': -12, 's': -12}"
  },
  {
+  "style": "Regular",
   "group": "Metadata · ttf",
   "name": "Aile, üretici ve tasarımcı adları",
   "ok": true,
-  "detail": "{1: 'Farmevi Sans Display', 2: 'Regular', 4: 'Farmevi Sans Display', 6: 'FarmeviSans-Display', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Display'}"
+  "detail": "{1: 'Farmevi Sans', 2: 'Regular', 4: 'Farmevi Sans Regular', 6: 'FarmeviSans-Regular', 8: 'TOMGE', 9: 'TOMGE', 16: None, 17: None}"
  },
  {
+  "style": "Regular",
+  "group": "Metadata · ttf",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "400"
+ },
+ {
+  "style": "Regular",
   "group": "Metadata · ttf",
   "name": "Telif satırında TOMGE",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Metadata · ttf",
   "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Metadata · otf",
   "name": "Aile, üretici ve tasarımcı adları",
   "ok": true,
-  "detail": "{1: 'Farmevi Sans Display', 2: 'Regular', 4: 'Farmevi Sans Display', 6: 'FarmeviSans-Display', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Display'}"
+  "detail": "{1: 'Farmevi Sans', 2: 'Regular', 4: 'Farmevi Sans Regular', 6: 'FarmeviSans-Regular', 8: 'TOMGE', 9: 'TOMGE', 16: None, 17: None}"
  },
  {
+  "style": "Regular",
+  "group": "Metadata · otf",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "400"
+ },
+ {
+  "style": "Regular",
   "group": "Metadata · otf",
   "name": "Telif satırında TOMGE",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Metadata · otf",
   "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Metadata · woff2",
   "name": "Aile, üretici ve tasarımcı adları",
   "ok": true,
-  "detail": "{1: 'Farmevi Sans Display', 2: 'Regular', 4: 'Farmevi Sans Display', 6: 'FarmeviSans-Display', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Display'}"
+  "detail": "{1: 'Farmevi Sans', 2: 'Regular', 4: 'Farmevi Sans Regular', 6: 'FarmeviSans-Regular', 8: 'TOMGE', 9: 'TOMGE', 16: None, 17: None}"
  },
  {
+  "style": "Regular",
+  "group": "Metadata · woff2",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "400"
+ },
+ {
+  "style": "Regular",
   "group": "Metadata · woff2",
   "name": "Telif satırında TOMGE",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Metadata · woff2",
   "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Regular",
   "group": "Shaping · ttf",
   "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
   "ok": true,
   "detail": "[True, True, True, True, True]"
  },
  {
+  "style": "Regular",
   "group": "Shaping · ttf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "5244 → 5090"
+  "detail": "4790 → 4728"
  },
  {
+  "style": "Regular",
   "group": "Shaping · ttf",
   "name": "fi/fı Türkçede ayrık kalıyor",
   "ok": true,
   "detail": "['f', 'i', 'f', 'dotlessi', 'f', 'l']"
  },
  {
+  "style": "Regular",
   "group": "Shaping · ttf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
  },
  {
+  "style": "Regular",
   "group": "Shaping · otf",
   "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
   "ok": true,
   "detail": "[True, True, True, True, True]"
  },
  {
+  "style": "Regular",
   "group": "Shaping · otf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "5244 → 5090"
+  "detail": "4790 → 4728"
  },
  {
+  "style": "Regular",
   "group": "Shaping · otf",
   "name": "fi/fı Türkçede ayrık kalıyor",
   "ok": true,
   "detail": "['f', 'i', 'f', 'dotlessi', 'f', 'l']"
  },
  {
+  "style": "Regular",
   "group": "Shaping · otf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
  },
  {
+  "style": "Regular",
   "group": "Aralık",
   "name": "3775 harf çiftinde çarpışma yok (en az 18 birim)",
   "ok": true,
   "detail": ""
  },
  {
+  "style": "Medium",
+  "group": "Dosya",
+  "name": "TTF imzası gerçek",
+  "ok": true,
+  "detail": "33240 bayt"
+ },
+ {
+  "style": "Medium",
+  "group": "Dosya",
+  "name": "TTF OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Dosya",
+  "name": "OTF imzası gerçek",
+  "ok": true,
+  "detail": "27496 bayt"
+ },
+ {
+  "style": "Medium",
+  "group": "Dosya",
+  "name": "OTF OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Dosya",
+  "name": "WOFF2 imzası gerçek",
+  "ok": true,
+  "detail": "12248 bayt"
+ },
+ {
+  "style": "Medium",
+  "group": "Dosya",
+  "name": "WOFF2 OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · ttf",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · ttf",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · ttf",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · ttf",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · ttf",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · ttf",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · ttf",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · otf",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · otf",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · otf",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · otf",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · otf",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · otf",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · otf",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · woff2",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · woff2",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · woff2",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · woff2",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · woff2",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · woff2",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Karakter · woff2",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Medium",
+  "group": "Unicode",
+  "name": "Üç format aynı eşleşmeyi taşıyor",
+  "ok": true,
+  "detail": "174 kod noktası"
+ },
+ {
+  "style": "Medium",
+  "group": "Unicode",
+  "name": "Glif adı ile kod noktası uyumlu",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Unicode",
+  "name": "Türkçe kritik eşleşmeler (ı/i, I/İ, ğ, Ş, ₺)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Unicode",
+  "name": "Erişilemeyen glif yok",
+  "ok": true,
+  "detail": "set()"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · ttf",
+  "name": "Boş glif yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · ttf",
+  "name": "Tüm konturlar kapalı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · ttf",
+  "name": "Dejenere/yinelenen nokta yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · ttf",
+  "name": "Çakışma veya kendini kesme yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · ttf",
+  "name": "Kontur yönü doğru",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · otf",
+  "name": "Boş glif yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · otf",
+  "name": "Tüm konturlar kapalı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · otf",
+  "name": "Dejenere/yinelenen nokta yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · otf",
+  "name": "Çakışma veya kendini kesme yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · otf",
+  "name": "Kontur yönü doğru",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · otf",
+  "name": "Koordinatlar tam sayı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · karşılaştırma",
+  "name": "TTF ve OTF aynı biçimler",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Kontur · karşılaştırma",
+  "name": "TTF ve OTF aynı genişlikler",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Çizim",
+  "name": "TTF FreeType: tüm karakterler görünür",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Çizim",
+  "name": "TTF FreeType: birbirinin aynı karakter yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Çizim",
+  "name": "OTF FreeType: tüm karakterler görünür",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Çizim",
+  "name": "OTF FreeType: birbirinin aynı karakter yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · ttf",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · ttf",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 924, en alçak -195"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · ttf",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · otf",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · otf",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 924, en alçak -195"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · otf",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · woff2",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · woff2",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 924, en alçak -195"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · woff2",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · ortak",
+  "name": "Rakamlar eşit genişlikte (sayaç titremez)",
+  "ok": true,
+  "detail": "586"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · ortak",
+  "name": "Düz harfler taban çizgisinde (y=0)",
+  "ok": true,
+  "detail": "{}"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · ortak",
+  "name": "Yuvarlak harfler optik taşmalı (-8…-16)",
+  "ok": true,
+  "detail": "{'C': -12, 'O': -12, 'S': -12, 'U': -12, 'o': -12, 'e': -12, 'c': -12, 's': -12}"
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · ttf",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans Medium', 2: 'Regular', 4: 'Farmevi Sans Medium', 6: 'FarmeviSans-Medium', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Medium'}"
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · ttf",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "500"
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · ttf",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · ttf",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · otf",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans Medium', 2: 'Regular', 4: 'Farmevi Sans Medium', 6: 'FarmeviSans-Medium', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Medium'}"
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · otf",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "500"
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · otf",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · otf",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · woff2",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans Medium', 2: 'Regular', 4: 'Farmevi Sans Medium', 6: 'FarmeviSans-Medium', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Medium'}"
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · woff2",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "500"
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · woff2",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Metadata · woff2",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · ttf",
+  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "ok": true,
+  "detail": "[True, True, True, True, True]"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · ttf",
+  "name": "Kerning etkin (AVTaYoLT)",
+  "ok": true,
+  "detail": "4904 → 4818"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · ttf",
+  "name": "fi/fı Türkçede ayrık kalıyor",
+  "ok": true,
+  "detail": "['f', 'i', 'f', 'dotlessi', 'f', 'l']"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · ttf",
+  "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
+  "ok": true,
+  "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · otf",
+  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "ok": true,
+  "detail": "[True, True, True, True, True]"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · otf",
+  "name": "Kerning etkin (AVTaYoLT)",
+  "ok": true,
+  "detail": "4904 → 4818"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · otf",
+  "name": "fi/fı Türkçede ayrık kalıyor",
+  "ok": true,
+  "detail": "['f', 'i', 'f', 'dotlessi', 'f', 'l']"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · otf",
+  "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
+  "ok": true,
+  "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Medium",
+  "group": "Aralık",
+  "name": "3775 harf çiftinde çarpışma yok (en az 18 birim)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Dosya",
+  "name": "TTF imzası gerçek",
+  "ok": true,
+  "detail": "33864 bayt"
+ },
+ {
+  "style": "Bold",
+  "group": "Dosya",
+  "name": "TTF OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Dosya",
+  "name": "OTF imzası gerçek",
+  "ok": true,
+  "detail": "27456 bayt"
+ },
+ {
+  "style": "Bold",
+  "group": "Dosya",
+  "name": "OTF OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Dosya",
+  "name": "WOFF2 imzası gerçek",
+  "ok": true,
+  "detail": "12684 bayt"
+ },
+ {
+  "style": "Bold",
+  "group": "Dosya",
+  "name": "WOFF2 OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · ttf",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · ttf",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · ttf",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · ttf",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · ttf",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · ttf",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · ttf",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · otf",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · otf",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · otf",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · otf",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · otf",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · otf",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · otf",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · woff2",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · woff2",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · woff2",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · woff2",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · woff2",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · woff2",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Karakter · woff2",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Bold",
+  "group": "Unicode",
+  "name": "Üç format aynı eşleşmeyi taşıyor",
+  "ok": true,
+  "detail": "174 kod noktası"
+ },
+ {
+  "style": "Bold",
+  "group": "Unicode",
+  "name": "Glif adı ile kod noktası uyumlu",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Unicode",
+  "name": "Türkçe kritik eşleşmeler (ı/i, I/İ, ğ, Ş, ₺)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Unicode",
+  "name": "Erişilemeyen glif yok",
+  "ok": true,
+  "detail": "set()"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · ttf",
+  "name": "Boş glif yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · ttf",
+  "name": "Tüm konturlar kapalı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · ttf",
+  "name": "Dejenere/yinelenen nokta yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · ttf",
+  "name": "Çakışma veya kendini kesme yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · ttf",
+  "name": "Kontur yönü doğru",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · otf",
+  "name": "Boş glif yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · otf",
+  "name": "Tüm konturlar kapalı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · otf",
+  "name": "Dejenere/yinelenen nokta yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · otf",
+  "name": "Çakışma veya kendini kesme yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · otf",
+  "name": "Kontur yönü doğru",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · otf",
+  "name": "Koordinatlar tam sayı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · karşılaştırma",
+  "name": "TTF ve OTF aynı biçimler",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Kontur · karşılaştırma",
+  "name": "TTF ve OTF aynı genişlikler",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Çizim",
+  "name": "TTF FreeType: tüm karakterler görünür",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Çizim",
+  "name": "TTF FreeType: birbirinin aynı karakter yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Çizim",
+  "name": "OTF FreeType: tüm karakterler görünür",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Çizim",
+  "name": "OTF FreeType: birbirinin aynı karakter yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · ttf",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · ttf",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 926, en alçak -200"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · ttf",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · otf",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · otf",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 926, en alçak -200"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · otf",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · woff2",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · woff2",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 926, en alçak -200"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · woff2",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · ortak",
+  "name": "Rakamlar eşit genişlikte (sayaç titremez)",
+  "ok": true,
+  "detail": "600"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · ortak",
+  "name": "Düz harfler taban çizgisinde (y=0)",
+  "ok": true,
+  "detail": "{}"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · ortak",
+  "name": "Yuvarlak harfler optik taşmalı (-8…-16)",
+  "ok": true,
+  "detail": "{'C': -12, 'O': -12, 'S': -12, 'U': -12, 'o': -12, 'e': -12, 'c': -12, 's': -12}"
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · ttf",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans', 2: 'Bold', 4: 'Farmevi Sans Bold', 6: 'FarmeviSans-Bold', 8: 'TOMGE', 9: 'TOMGE', 16: None, 17: None}"
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · ttf",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "700"
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · ttf",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · ttf",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · otf",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans', 2: 'Bold', 4: 'Farmevi Sans Bold', 6: 'FarmeviSans-Bold', 8: 'TOMGE', 9: 'TOMGE', 16: None, 17: None}"
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · otf",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "700"
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · otf",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · otf",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · woff2",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans', 2: 'Bold', 4: 'Farmevi Sans Bold', 6: 'FarmeviSans-Bold', 8: 'TOMGE', 9: 'TOMGE', 16: None, 17: None}"
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · woff2",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "700"
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · woff2",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Metadata · woff2",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · ttf",
+  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "ok": true,
+  "detail": "[True, True, True, True, True]"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · ttf",
+  "name": "Kerning etkin (AVTaYoLT)",
+  "ok": true,
+  "detail": "5063 → 4947"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · ttf",
+  "name": "fi/fı Türkçede ayrık kalıyor",
+  "ok": true,
+  "detail": "['f', 'i', 'f', 'dotlessi', 'f', 'l']"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · ttf",
+  "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
+  "ok": true,
+  "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · otf",
+  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "ok": true,
+  "detail": "[True, True, True, True, True]"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · otf",
+  "name": "Kerning etkin (AVTaYoLT)",
+  "ok": true,
+  "detail": "5063 → 4947"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · otf",
+  "name": "fi/fı Türkçede ayrık kalıyor",
+  "ok": true,
+  "detail": "['f', 'i', 'f', 'dotlessi', 'f', 'l']"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · otf",
+  "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
+  "ok": true,
+  "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Bold",
+  "group": "Aralık",
+  "name": "3775 harf çiftinde çarpışma yok (en az 18 birim)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Dosya",
+  "name": "TTF imzası gerçek",
+  "ok": true,
+  "detail": "34000 bayt"
+ },
+ {
+  "style": "Display",
+  "group": "Dosya",
+  "name": "TTF OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Dosya",
+  "name": "OTF imzası gerçek",
+  "ok": true,
+  "detail": "27676 bayt"
+ },
+ {
+  "style": "Display",
+  "group": "Dosya",
+  "name": "OTF OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Dosya",
+  "name": "WOFF2 imzası gerçek",
+  "ok": true,
+  "detail": "12304 bayt"
+ },
+ {
+  "style": "Display",
+  "group": "Dosya",
+  "name": "WOFF2 OpenType Sanitizer (tarayıcı filtresi)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · ttf",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · ttf",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · ttf",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · ttf",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · ttf",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · ttf",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · ttf",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · otf",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · otf",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · otf",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · otf",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · otf",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · otf",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · otf",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · woff2",
+  "name": "İngilizce A-Z, a-z",
+  "ok": true,
+  "detail": "52 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · woff2",
+  "name": "Türkçe",
+  "ok": true,
+  "detail": "14 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · woff2",
+  "name": "Düzeltme işaretli",
+  "ok": true,
+  "detail": "6 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · woff2",
+  "name": "Rakamlar",
+  "ok": true,
+  "detail": "10 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · woff2",
+  "name": "Noktalama",
+  "ok": true,
+  "detail": "41 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · woff2",
+  "name": "Para birimi",
+  "ok": true,
+  "detail": "4 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Karakter · woff2",
+  "name": "Matematik",
+  "ok": true,
+  "detail": "19 karakter"
+ },
+ {
+  "style": "Display",
+  "group": "Unicode",
+  "name": "Üç format aynı eşleşmeyi taşıyor",
+  "ok": true,
+  "detail": "174 kod noktası"
+ },
+ {
+  "style": "Display",
+  "group": "Unicode",
+  "name": "Glif adı ile kod noktası uyumlu",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Unicode",
+  "name": "Türkçe kritik eşleşmeler (ı/i, I/İ, ğ, Ş, ₺)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Unicode",
+  "name": "Erişilemeyen glif yok",
+  "ok": true,
+  "detail": "set()"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · ttf",
+  "name": "Boş glif yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · ttf",
+  "name": "Tüm konturlar kapalı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · ttf",
+  "name": "Dejenere/yinelenen nokta yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · ttf",
+  "name": "Çakışma veya kendini kesme yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · ttf",
+  "name": "Kontur yönü doğru",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · otf",
+  "name": "Boş glif yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · otf",
+  "name": "Tüm konturlar kapalı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · otf",
+  "name": "Dejenere/yinelenen nokta yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · otf",
+  "name": "Çakışma veya kendini kesme yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · otf",
+  "name": "Kontur yönü doğru",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · otf",
+  "name": "Koordinatlar tam sayı",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · karşılaştırma",
+  "name": "TTF ve OTF aynı biçimler",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Kontur · karşılaştırma",
+  "name": "TTF ve OTF aynı genişlikler",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Çizim",
+  "name": "TTF FreeType: tüm karakterler görünür",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Çizim",
+  "name": "TTF FreeType: birbirinin aynı karakter yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Çizim",
+  "name": "OTF FreeType: tüm karakterler görünür",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Çizim",
+  "name": "OTF FreeType: birbirinin aynı karakter yok",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · ttf",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · ttf",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 946, en alçak -205"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · ttf",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · otf",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · otf",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 946, en alçak -205"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · otf",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · woff2",
+  "name": "hhea = typo, satır boşluğu 0",
+  "ok": true,
+  "detail": "960/-240"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · woff2",
+  "name": "Hiçbir glif satır kutusundan taşmıyor",
+  "ok": true,
+  "detail": "en yüksek 946, en alçak -205"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · woff2",
+  "name": "UPM 1000, x-yüksekliği 520, büyük harf 700",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · ortak",
+  "name": "Rakamlar eşit genişlikte (sayaç titremez)",
+  "ok": true,
+  "detail": "616"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · ortak",
+  "name": "Düz harfler taban çizgisinde (y=0)",
+  "ok": true,
+  "detail": "{}"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · ortak",
+  "name": "Yuvarlak harfler optik taşmalı (-8…-16)",
+  "ok": true,
+  "detail": "{'C': -12, 'O': -12, 'S': -12, 'U': -12, 'o': -12, 'e': -12, 'c': -12, 's': -12}"
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · ttf",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans Display', 2: 'Regular', 4: 'Farmevi Sans Display', 6: 'FarmeviSans-Display', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Display'}"
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · ttf",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "800"
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · ttf",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · ttf",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · otf",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans Display', 2: 'Regular', 4: 'Farmevi Sans Display', 6: 'FarmeviSans-Display', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Display'}"
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · otf",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "800"
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · otf",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · otf",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · woff2",
+  "name": "Aile, üretici ve tasarımcı adları",
+  "ok": true,
+  "detail": "{1: 'Farmevi Sans Display', 2: 'Regular', 4: 'Farmevi Sans Display', 6: 'FarmeviSans-Display', 8: 'TOMGE', 9: 'TOMGE', 16: 'Farmevi Sans', 17: 'Display'}"
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · woff2",
+  "name": "Ağırlık değeri ve kalın bayrakları",
+  "ok": true,
+  "detail": "800"
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · woff2",
+  "name": "Telif satırında TOMGE",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Metadata · woff2",
+  "name": "Renk tablosu yok (COLR/SVG/CBDT/sbix)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · ttf",
+  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "ok": true,
+  "detail": "[True, True, True, True, True]"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · ttf",
+  "name": "Kerning etkin (AVTaYoLT)",
+  "ok": true,
+  "detail": "5244 → 5090"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · ttf",
+  "name": "fi/fı Türkçede ayrık kalıyor",
+  "ok": true,
+  "detail": "['f', 'i', 'f', 'dotlessi', 'f', 'l']"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · ttf",
+  "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
+  "ok": true,
+  "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · otf",
+  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "ok": true,
+  "detail": "[True, True, True, True, True]"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · otf",
+  "name": "Kerning etkin (AVTaYoLT)",
+  "ok": true,
+  "detail": "5244 → 5090"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · otf",
+  "name": "fi/fı Türkçede ayrık kalıyor",
+  "ok": true,
+  "detail": "['f', 'i', 'f', 'dotlessi', 'f', 'l']"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · otf",
+  "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
+  "ok": true,
+  "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Display",
+  "group": "Aralık",
+  "name": "3775 harf çiftinde çarpışma yok (en az 18 birim)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "style": "Aile",
+  "group": "Aile",
+  "name": "Dört ağırlık aynı karakterleri içeriyor",
+  "ok": true,
+  "detail": "174"
+ },
+ {
+  "style": "Aile",
+  "group": "Aile",
+  "name": "Dikey metrikler aynı (ağırlık değişince satır kaymaz)",
+  "ok": true,
+  "detail": "{(960, -240, 0)}"
+ },
+ {
+  "style": "Aile",
+  "group": "Aile",
+  "name": "Her glif Regular → Medium → Bold → Display kalınlaşıyor",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Aile",
   "group": "Üretim",
   "name": "Yeniden derleme bayt bayt aynı",
   "ok": true,

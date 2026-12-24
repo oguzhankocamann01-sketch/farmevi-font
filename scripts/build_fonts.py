@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build Farmevi Sans Display as OTF (cubic), TTF (quadratic) and WOFF2.
+"""Build the Farmevi Sans family as OTF (cubic), TTF (quadratic) and WOFF2.
 
     python scripts/build_fonts.py
 """
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,38 +23,50 @@ from fontTools.ttLib import TTFont, newTable  # noqa: E402
 from fontTools.ttLib.tables.ttProgram import Program  # noqa: E402
 
 import geom  # noqa: E402
-import glyphs as G  # noqa: E402
 import kerning  # noqa: E402
+import tape  # noqa: E402
 
 UPM, ASCENT, DESCENT = 1000, 960, -240
-VERSION = "1.100"
-FAMILY, STYLE = "Farmevi Sans", "Display"
-FULL, PS = "Farmevi Sans Display", "FarmeviSans-Display"
-FILE = "FarmeviSans-Display"
+VERSION = "1.200"
+FAMILY = "Farmevi Sans"
+CAP_HEIGHT, X_HEIGHT = 700, 520
+# style -> (position between the Regular and Display masters, usWeightClass)
+STYLES = {"Regular": (0, 400), "Medium": (.25, 500), "Bold": (.6, 700), "Display": (1, 800)}
+CFF_WEIGHT = {400: "Regular", 500: "Medium", 700: "Bold", 800: "ExtraBold"}
 
-NAMES = dict(
-    copyright="Copyright 2026 TOMGE. All rights reserved.",
-    familyName=FULL, styleName="Regular",
-    uniqueFontIdentifier=f"{VERSION};TMGE;{PS}",
-    fullName=FULL, version=f"Version {VERSION}", psName=PS,
-    trademark="Farmevi Sans is a typeface of TOMGE.",
-    manufacturer="TOMGE", designer="TOMGE",
-    description="Original display typeface made for the mobile game FARMEVİ by TOMGE. Turkish and English.",
-    licenseDescription="Proprietary typeface of TOMGE. Use, modification or redistribution requires permission from TOMGE.",
-    typographicFamily=FAMILY, typographicSubfamily=STYLE,
-    sampleText="Hasat Et! Seviye Atladın · Level Up! Harvest ₺1250",
-)
+
+def names(style):
+    linked = style in ("Regular", "Bold")  # the classic R/B pair of one family
+    full = f"{FAMILY} {style}"
+    ps = f"FarmeviSans-{style}"
+    n = dict(
+        copyright="Copyright 2026 TOMGE. All rights reserved.",
+        familyName=FAMILY if linked else full, styleName=style if linked else "Regular",
+        uniqueFontIdentifier=f"{VERSION};TMGE;{ps}",
+        fullName=full, version=f"Version {VERSION}", psName=ps,
+        trademark="Farmevi Sans is a typeface of TOMGE.",
+        manufacturer="TOMGE", designer="TOMGE",
+        description="Original typeface made for the mobile game FARMEVİ by TOMGE. Turkish and English.",
+        licenseDescription="Proprietary typeface of TOMGE. Use, modification or redistribution requires permission from TOMGE.",
+        sampleText="Hasat Et! Seviye Atladın · Level Up! Harvest ₺1250",
+    )
+    if not linked:
+        n.update(typographicFamily=FAMILY, typographicSubfamily=style)
+    return n
+
+
 EXTRA = {"periodcentered": [0xB7, 0x2219], "hyphen": [0x2D, 0xAD, 0x2010, 0x2011], "space": [0x20, 0xA0],
          "uni20BA": [0x20BA], "dotlessj": [0x237], "minus": [0x2212], "slash": [0x2F],
          "cedilla": [0xB8], "fraction": [0x2044]}
 
 
-def assemble():
+def assemble(style="Display"):
     """name -> (shape at final position, advance)."""
+    glyphs, accented = tape.instance(STYLES[style][0])
     out = {}
-    for n, (shape, lsb, rsb, width) in G.GLYPHS.items():
+    for n, (shape, lsb, rsb, width) in glyphs.items():
         if not shape:
-            out[n] = ([], width, 0)
+            out[n] = ([], round(width), 0)
             continue
         x0, _, x1, _ = geom.bounds(shape)
         if width:
@@ -61,9 +74,9 @@ def assemble():
         else:
             dx, width = lsb - x0, round(lsb + x1 - x0 + rsb)
         out[n] = (geom.move(shape, dx), round(width), dx)
-    for n, (shape, base, pad) in G.ACCENTED.items():
+    for n, (shape, base, pad) in accented.items():
         _, w, dx = out[base]
-        out[n] = (geom.move(shape, dx + pad), w + 2 * pad, dx + pad)
+        out[n] = (geom.move(shape, dx + round(pad)), w + 2 * round(pad), dx + pad)
     return {n: (geom.add_extrema(s), w) for n, (s, w, _) in out.items()}
 
 
@@ -79,7 +92,8 @@ def cmap_for(names):
     return cm
 
 
-def build(kind, data, order, cmap, fea):
+def build(kind, style, data, order, cmap, fea):
+    meta, weight = names(style), STYLES[style][1]
     fb = FontBuilder(UPM, isTTF=kind == "ttf")
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap(cmap)
@@ -100,20 +114,19 @@ def build(kind, data, order, cmap, fea):
         lsb = {n: getattr(glyf[n], "xMin", 0) for n in order}
         ymax, ymin = (f(getattr(glyf[n], a, 0) for n in order) for f, a in ((max, "yMax"), (min, "yMin")))
     else:
-        fb.setupCFF(PS, {"FullName": FULL, "FamilyName": FAMILY, "Weight": "ExtraBold", "version": VERSION,
-                         "Notice": NAMES["copyright"]}, drawn, {})
+        fb.setupCFF(meta["psName"], {"FullName": meta["fullName"], "FamilyName": FAMILY, "Weight": CFF_WEIGHT[weight],
+                                     "version": VERSION, "Notice": meta["copyright"]}, drawn, {})
         bb = {n: drawn[n].calcBounds(None) or (0, 0, 0, 0) for n in order}
         lsb = {n: round(b[0]) for n, b in bb.items()}
         ymax, ymin = round(max(b[3] for b in bb.values())), round(min(b[1] for b in bb.values()))
     fb.setupHorizontalMetrics({n: (data[n][1], lsb[n]) for n in order})
     fb.setupHorizontalHeader(ascent=ASCENT, descent=DESCENT, lineGap=0)
-    names = {k: {"en": s} for k, s in NAMES.items()}
-    fb.setupNameTable(names, mac=False)
-    fb.setupOS2(version=4, usWeightClass=800, usWidthClass=5, fsType=0, achVendID="TMGE",
-                fsSelection=0x40 | 0x80,  # REGULAR | USE_TYPO_METRICS
+    fb.setupNameTable({k: {"en": s} for k, s in meta.items()}, mac=False)
+    fb.setupOS2(version=4, usWeightClass=weight, usWidthClass=5, fsType=0, achVendID="TMGE",
+                fsSelection=0x80 | (0x20 if style == "Bold" else 0x40),  # USE_TYPO_METRICS | BOLD or REGULAR
                 sTypoAscender=ASCENT, sTypoDescender=DESCENT, sTypoLineGap=0,
                 usWinAscent=max(ASCENT, ymax), usWinDescent=max(-DESCENT, -ymin),
-                sxHeight=G.XH, sCapHeight=G.CAP, usDefaultChar=0, usBreakChar=32,
+                sxHeight=X_HEIGHT, sCapHeight=CAP_HEIGHT, usDefaultChar=0, usBreakChar=32,
                 yStrikeoutPosition=270, yStrikeoutSize=110)
     fb.setupPost(underlinePosition=-100, underlineThickness=100, keepGlyphNames=True)
     f = fb.font
@@ -122,9 +135,10 @@ def build(kind, data, order, cmap, fea):
     os2.recalcCodePageRanges(f)
     os2.recalcAvgCharWidth(f)
     p = os2.panose
-    p.bFamilyType, p.bSerifStyle, p.bWeight, p.bProportion = 2, 15, 9, 2
+    p.bFamilyType, p.bSerifStyle, p.bWeight, p.bProportion = 2, 15, {400: 5, 500: 6, 700: 8, 800: 9}[weight], 2
     f["head"].fontRevision = float(VERSION)
     f["head"].created = f["head"].modified = EPOCH + 2082844800
+    f["head"].macStyle = 1 if style == "Bold" else 0
     f.recalcTimestamp = False
     addOpenTypeFeaturesFromString(f, fea)
     if kind == "ttf":  # unhinted: smooth rendering at every size
@@ -133,31 +147,33 @@ def build(kind, data, order, cmap, fea):
         prep = f["prep"] = newTable("prep")
         prep.program = Program()
         prep.program.fromAssembly(["PUSHW[]", "511", "SCANCTRL[]", "PUSHB[]", "4", "SCANTYPE[]"])
-    path = ROOT / "fonts" / kind / f"{FILE}.{kind}"
+    path = ROOT / "fonts" / kind / f"FarmeviSans-{style}.{kind}"
     path.parent.mkdir(parents=True, exist_ok=True)
     f.save(path)
     return path
 
 
-def main():
-    data = assemble()
+def build_style(style):
+    data = assemble(style)
     data[".notdef"] = notdef()
-    names = sorted((n for n in data if n != ".notdef"), key=lambda n: (EXTRA.get(n) or [AGL2UV[n]])[0])
-    order = [".notdef"] + names
-    cmap = cmap_for(names)
-    fea = kerning.features(data)
-    (ROOT / "sources" / "features.generated.fea").write_text(fea, encoding="utf-8")
-    ttf = build("ttf", data, order, cmap, fea)
-    otf = build("otf", data, order, cmap, fea)
+    glyphs = sorted((n for n in data if n != ".notdef"), key=lambda n: (EXTRA.get(n) or [AGL2UV[n]])[0])
+    order = [".notdef"] + glyphs
+    cmap = cmap_for(glyphs)
+    fea = kerning.features(data, STYLES[style][0])
+    out = ROOT / "sources" / "generated" / f"{style}.fea"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(fea, encoding="utf-8")
+    ttf = build("ttf", style, data, order, cmap, fea)
+    otf = build("otf", style, data, order, cmap, fea)
     w = TTFont(ttf, recalcTimestamp=False)
     w.flavor = "woff2"
-    woff = ROOT / "fonts" / "woff2" / f"{FILE}.woff2"
+    woff = ROOT / "fonts" / "woff2" / f"FarmeviSans-{style}.woff2"
     woff.parent.mkdir(parents=True, exist_ok=True)
     w.save(woff)
-    for p in (ttf, otf, woff):
-        print(f"{p.relative_to(ROOT)}  {p.stat().st_size / 1024:.1f} KB")
-    print(f"{len(order)} glyphs, {len(cmap)} code points")
+    print(f"{style:8} {len(order)} glyphs, {len(cmap)} code points:",
+          ", ".join(f"{p.suffix[1:]} {p.stat().st_size / 1024:.1f} KB" for p in (ttf, otf, woff)))
 
 
 if __name__ == "__main__":
-    main()
+    with ProcessPoolExecutor() as ex:
+        list(ex.map(build_style, STYLES))

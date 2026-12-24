@@ -1,16 +1,31 @@
-"""Render proof sheets from a built font file with FreeType (via Pillow)."""
+#!/usr/bin/env python3
+"""Render proof sheets from the built TTFs with FreeType (via Pillow).
+
+    python scripts/specimen.py                         # docs/specimen.png
+    python scripts/specimen.py OUT SIZE STYLE:TEXT...  # ad-hoc proof
+"""
 import sys
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
+ROOT = Path(__file__).resolve().parent.parent
+STYLES = ("Regular", "Medium", "Bold", "Display")
 
-def sheet(font, lines, out, size=110, w=2000, bg="#3a2118", fg="#fff6e2", lh=1.25):
-    f = ImageFont.truetype(font, size)
-    im = Image.new("RGB", (w, int(size * lh * len(lines)) + 40), bg)
+
+def sheet(out, size, rows, w=2000, bg="#0b0f0c", fg="#ffffff", lh=1.25):
+    im = Image.new("RGB", (w, int(size * lh * len(rows)) + 40), bg)
     d = ImageDraw.Draw(im)
-    for i, t in enumerate(lines):
-        d.text((30, 20 + i * size * lh), t, font=f, fill=fg)
+    for i, (style, text) in enumerate(rows):
+        f = ImageFont.truetype(str(ROOT / f"fonts/ttf/FarmeviSans-{style}.ttf"), size)
+        d.text((30, 20 + i * size * lh), text, font=f, fill=fg)
     im.save(out)
 
 
 if __name__ == "__main__":
-    sheet(sys.argv[1], sys.argv[4:], sys.argv[2], int(sys.argv[3]))
+    if len(sys.argv) > 3:
+        sheet(sys.argv[1], int(sys.argv[2]), [a.split(":", 1) for a in sys.argv[3:]])
+    else:
+        rows = [(s, t) for t in ("Hasat Et · Seviye Atladın! ₺1.250", "Harvest · Level Up! ÇĞİÖŞÜ çğıöşü") for s in STYLES]
+        rows += [("Display", t) for t in ("ABCÇDEFGĞHIİJKLMNO", "ÖPQRSŞTUÜVWXYZ", "abcçdefgğhıijklmnoö", "pqrsştuüvwxyz", "0123456789 ₺$€£ +−×÷=%")]
+        sheet(ROOT / "docs/specimen.png", 100, rows)

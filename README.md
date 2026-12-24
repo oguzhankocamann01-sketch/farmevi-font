@@ -1,32 +1,37 @@
-# Farmevi Sans Display
+# Farmevi Sans
 
 Official custom typeface for Farmevi by TOMGE.
 
-FARMEVİ mobil oyunu için TOMGE bünyesinde üretilen özgün başlık ve arayüz fontu. **Durum: 1.100, tasarım onaylandı.**
+FARMEVİ mobil oyunu için TOMGE bünyesinde üretilen özgün font ailesi. **Sürüm 1.200.** Display onaylandı; Regular, Medium ve Bold tasarım onayı bekliyor.
 
 ![Örnek](docs/specimen.png)
 
-| Dosya | Kullanım |
-|---|---|
-| `fonts/ttf/FarmeviSans-Display.ttf` | Oyun motoru, Android, iOS, Windows |
-| `fonts/otf/FarmeviSans-Display.otf` | Tasarım programları, macOS |
-| `fonts/woff2/FarmeviSans-Display.woff2` | Web |
-| `preview/index.html` | Font gömülü, çevrimdışı çalışan etkileşimli önizleme |
-| `docs/REPORT.md` | Üretim raporu ve bilinen kusurlar |
+| Ağırlık | Değer | Kullanım |
+|---|---|---|
+| Regular | 400 | Açıklama, uzun metin, küçük yazı |
+| Medium | 500 | Liste, etiket, ikincil bilgi |
+| Bold | 700 | Buton, fiyat, sayaç |
+| Display | 800 | Başlık, seviye ekranı, logo yazısı |
+
+Her ağırlık `fonts/ttf` (oyun motoru, Android, iOS, Windows), `fonts/otf` (tasarım programları, macOS) ve `fonts/woff2` (web) klasörlerinde `FarmeviSans-<Ağırlık>` adıyla bulunur. `preview/index.html` dört ağırlığı gömülü içerir ve çevrimdışı çalışır. Ayrıntılar: [docs/REPORT.md](docs/REPORT.md).
+
+Font dosyaları renk taşımaz; rengi oyun verir. Koyu temada yazı rengi saf beyazdır (`#FFFFFF`); sarı ve kahverengi kullanılmaz.
 
 ## Yeniden üretim
 
 ```sh
 pip install -r requirements.txt
-python scripts/build_fonts.py      # TTF, OTF, WOFF2
+python scripts/build_fonts.py      # 4 ağırlık × TTF, OTF, WOFF2
 python scripts/build_preview.py    # preview/index.html
+python scripts/specimen.py         # docs/specimen.png
 python tests/test_fonts.py         # docs/test-results.*
 node tests/test_preview.js         # playwright gerekir
 ```
 
 Aynı kaynaklar bayt bayt aynı font dosyalarını verir.
 
-- `sources/glyphs.py`: harflerin çizimi, ölçüler ve yan boşluklar
+- `sources/master_display.py`, `sources/master_regular.py`: iki ana çizim; aynı çağrıları aynı sırayla yapmak zorundadırlar
+- `sources/tape.py`: iki çizim arasından Medium ve Bold'u hesaplar
 - `sources/geom.py`: vektör çizim motoru (iskelet, birleştirme, köşe yumuşatma)
 - `sources/kerning.py`: optik kerning
 - `preview/template.html`: önizleme kaynağı; `index.html` elle düzenlenmez
