@@ -9,7 +9,7 @@ import geom
 
 CLASSES = {
     "A": "A Acircumflex Adieresis", "B": "B", "C": "C Ccedilla", "D": "D O Odieresis Ocircumflex", "Q": "Q",
-    "E": "E Ecircumflex Edieresis Eacute", "F": "F", "G": "G Gbreve", "H": "H I M N Idotaccent",
+    "E": "E Ecircumflex Edieresis Eacute", "F": "F", "G": "G Gbreve", "H": "H I M N Idotaccent Idotaccent.ss01",
     "J": "J", "K": "K", "L": "L", "P": "P", "R": "R", "S": "S Scedilla", "T": "T",
     "U": "U Udieresis Ucircumflex", "V": "V", "W": "W", "X": "X", "Y": "Y", "Z": "Z",
     "a": "a acircumflex adieresis", "b": "b o p odieresis ocircumflex", "c": "c ccedilla",
@@ -24,7 +24,7 @@ RIGHT = dict(CLASSES)
 for k in "BCDEFGJKLPQRSbceginkdq":
     RIGHT.pop(k, None)
 RIGHT.update({
-    "O": "C Ccedilla G Gbreve O Odieresis Ocircumflex Q", "H": "B D E Edieresis Ecircumflex Eacute F H I Idotaccent K L M N P R",
+    "O": "C Ccedilla G Gbreve O Odieresis Ocircumflex Q", "H": "B D E Edieresis Ecircumflex Eacute F H I Idotaccent Idotaccent.ss01 K L M N P R",
     "S": "S Scedilla", "J": "J",
     "o": "c ccedilla d e g o q", "n": "dotlessi m n p r", "l": "b h k l", "u": "u",
     # accented letters need their own values under the arms of T, V, Y, F...
@@ -115,10 +115,10 @@ def features(data, t=1):
             tag = k if k.islower() else k + "_cap"
             fea.append(f"@{side}_{tag} = [{v}];")
     fea.append("feature kern {\n  lookup kern1 {")
-    # the tabular 1 is narrow: close the hole after a currency sign
-    fea.append("    enum pos [uni20BA dollar Euro sterling] one -44;")
     for (a, b), v in ps.items():
         ta, tb = (k if k.islower() else k + "_cap" for k in (a, b))
         fea.append(f"    pos @L_{ta} @R_{tb} {v};")
     fea.append("  } kern1;\n} kern;")
+    fea.append("feature pnum { sub one by one.pnum; } pnum;  # plain 1 for titles")
+    fea.append("feature ss01 { sub Idotaccent by Idotaccent.ss01; } ss01;  # leaf-dotted I from the logo")
     return "\n".join(fea) + "\n"

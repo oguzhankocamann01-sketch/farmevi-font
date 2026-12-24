@@ -4,7 +4,7 @@
   "group": "Dosya",
   "name": "TTF imzası gerçek",
   "ok": true,
-  "detail": "33104 bayt"
+  "detail": "49148 bayt"
  },
  {
   "style": "Regular",
@@ -18,7 +18,7 @@
   "group": "Dosya",
   "name": "OTF imzası gerçek",
   "ok": true,
-  "detail": "27512 bayt"
+  "detail": "36052 bayt"
  },
  {
   "style": "Regular",
@@ -32,7 +32,7 @@
   "group": "Dosya",
   "name": "WOFF2 imzası gerçek",
   "ok": true,
-  "detail": "11868 bayt"
+  "detail": "19068 bayt"
  },
  {
   "style": "Regular",
@@ -193,7 +193,7 @@
   "group": "Unicode",
   "name": "Üç format aynı eşleşmeyi taşıyor",
   "ok": true,
-  "detail": "174 kod noktası"
+  "detail": "175 kod noktası"
  },
  {
   "style": "Regular",
@@ -403,7 +403,7 @@
   "group": "Metrik · ortak",
   "name": "Rakamlar eşit genişlikte (sayaç titremez)",
   "ok": true,
-  "detail": "576"
+  "detail": "616"
  },
  {
   "style": "Regular",
@@ -506,16 +506,16 @@
  {
   "style": "Regular",
   "group": "Shaping · ttf",
-  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "name": "AV, Ta, Yo, LT tek tek sıkışıyor",
   "ok": true,
-  "detail": "[True, True, True, True, True]"
+  "detail": "[True, True, True, True]"
  },
  {
   "style": "Regular",
   "group": "Shaping · ttf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "4790 → 4728"
+  "detail": "4814 → 4758"
  },
  {
   "style": "Regular",
@@ -527,6 +527,13 @@
  {
   "style": "Regular",
   "group": "Shaping · ttf",
+  "name": "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri",
+  "ok": true,
+  "detail": "[['K', 'Idotaccent', 'one'], ['K', 'Idotaccent.ss01', 'one.pnum']]"
+ },
+ {
+  "style": "Regular",
+  "group": "Shaping · ttf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
@@ -534,16 +541,16 @@
  {
   "style": "Regular",
   "group": "Shaping · otf",
-  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "name": "AV, Ta, Yo, LT tek tek sıkışıyor",
   "ok": true,
-  "detail": "[True, True, True, True, True]"
+  "detail": "[True, True, True, True]"
  },
  {
   "style": "Regular",
   "group": "Shaping · otf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "4790 → 4728"
+  "detail": "4814 → 4758"
  },
  {
   "style": "Regular",
@@ -555,9 +562,37 @@
  {
   "style": "Regular",
   "group": "Shaping · otf",
+  "name": "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri",
+  "ok": true,
+  "detail": "[['K', 'Idotaccent', 'one'], ['K', 'Idotaccent.ss01', 'one.pnum']]"
+ },
+ {
+  "style": "Regular",
+  "group": "Shaping · otf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Regular",
+  "group": "Metrik · ortak",
+  "name": "1 rakamının iki yanı dengeli ve dar (en çok 105 birim)",
+  "ok": true,
+  "detail": "(88, 88)"
+ },
+ {
+  "style": "Regular",
+  "group": "Hinting",
+  "name": "TTF: tüm harf ve rakamlarda hint var",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Regular",
+  "group": "Hinting",
+  "name": "OTF: hizalama bölgeleri ve gövde hintleri var",
+  "ok": true,
+  "detail": "[]"
  },
  {
   "style": "Regular",
@@ -571,7 +606,7 @@
   "group": "Dosya",
   "name": "TTF imzası gerçek",
   "ok": true,
-  "detail": "33240 bayt"
+  "detail": "49620 bayt"
  },
  {
   "style": "Medium",
@@ -585,7 +620,7 @@
   "group": "Dosya",
   "name": "OTF imzası gerçek",
   "ok": true,
-  "detail": "27496 bayt"
+  "detail": "35980 bayt"
  },
  {
   "style": "Medium",
@@ -599,7 +634,7 @@
   "group": "Dosya",
   "name": "WOFF2 imzası gerçek",
   "ok": true,
-  "detail": "12248 bayt"
+  "detail": "19548 bayt"
  },
  {
   "style": "Medium",
@@ -760,7 +795,7 @@
   "group": "Unicode",
   "name": "Üç format aynı eşleşmeyi taşıyor",
   "ok": true,
-  "detail": "174 kod noktası"
+  "detail": "175 kod noktası"
  },
  {
   "style": "Medium",
@@ -970,7 +1005,7 @@
   "group": "Metrik · ortak",
   "name": "Rakamlar eşit genişlikte (sayaç titremez)",
   "ok": true,
-  "detail": "586"
+  "detail": "616"
  },
  {
   "style": "Medium",
@@ -1073,16 +1108,16 @@
  {
   "style": "Medium",
   "group": "Shaping · ttf",
-  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "name": "AV, Ta, Yo, LT tek tek sıkışıyor",
   "ok": true,
-  "detail": "[True, True, True, True, True]"
+  "detail": "[True, True, True, True]"
  },
  {
   "style": "Medium",
   "group": "Shaping · ttf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "4904 → 4818"
+  "detail": "4940 → 4856"
  },
  {
   "style": "Medium",
@@ -1094,6 +1129,13 @@
  {
   "style": "Medium",
   "group": "Shaping · ttf",
+  "name": "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri",
+  "ok": true,
+  "detail": "[['K', 'Idotaccent', 'one'], ['K', 'Idotaccent.ss01', 'one.pnum']]"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · ttf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
@@ -1101,16 +1143,16 @@
  {
   "style": "Medium",
   "group": "Shaping · otf",
-  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "name": "AV, Ta, Yo, LT tek tek sıkışıyor",
   "ok": true,
-  "detail": "[True, True, True, True, True]"
+  "detail": "[True, True, True, True]"
  },
  {
   "style": "Medium",
   "group": "Shaping · otf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "4904 → 4818"
+  "detail": "4940 → 4856"
  },
  {
   "style": "Medium",
@@ -1122,9 +1164,37 @@
  {
   "style": "Medium",
   "group": "Shaping · otf",
+  "name": "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri",
+  "ok": true,
+  "detail": "[['K', 'Idotaccent', 'one'], ['K', 'Idotaccent.ss01', 'one.pnum']]"
+ },
+ {
+  "style": "Medium",
+  "group": "Shaping · otf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Medium",
+  "group": "Metrik · ortak",
+  "name": "1 rakamının iki yanı dengeli ve dar (en çok 105 birim)",
+  "ok": true,
+  "detail": "(81, 81)"
+ },
+ {
+  "style": "Medium",
+  "group": "Hinting",
+  "name": "TTF: tüm harf ve rakamlarda hint var",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Medium",
+  "group": "Hinting",
+  "name": "OTF: hizalama bölgeleri ve gövde hintleri var",
+  "ok": true,
+  "detail": "[]"
  },
  {
   "style": "Medium",
@@ -1138,7 +1208,7 @@
   "group": "Dosya",
   "name": "TTF imzası gerçek",
   "ok": true,
-  "detail": "33864 bayt"
+  "detail": "49924 bayt"
  },
  {
   "style": "Bold",
@@ -1152,7 +1222,7 @@
   "group": "Dosya",
   "name": "OTF imzası gerçek",
   "ok": true,
-  "detail": "27456 bayt"
+  "detail": "36028 bayt"
  },
  {
   "style": "Bold",
@@ -1166,7 +1236,7 @@
   "group": "Dosya",
   "name": "WOFF2 imzası gerçek",
   "ok": true,
-  "detail": "12684 bayt"
+  "detail": "19820 bayt"
  },
  {
   "style": "Bold",
@@ -1327,7 +1397,7 @@
   "group": "Unicode",
   "name": "Üç format aynı eşleşmeyi taşıyor",
   "ok": true,
-  "detail": "174 kod noktası"
+  "detail": "175 kod noktası"
  },
  {
   "style": "Bold",
@@ -1481,7 +1551,7 @@
   "group": "Metrik · ttf",
   "name": "Hiçbir glif satır kutusundan taşmıyor",
   "ok": true,
-  "detail": "en yüksek 926, en alçak -200"
+  "detail": "en yüksek 929, en alçak -200"
  },
  {
   "style": "Bold",
@@ -1502,7 +1572,7 @@
   "group": "Metrik · otf",
   "name": "Hiçbir glif satır kutusundan taşmıyor",
   "ok": true,
-  "detail": "en yüksek 926, en alçak -200"
+  "detail": "en yüksek 929, en alçak -200"
  },
  {
   "style": "Bold",
@@ -1523,7 +1593,7 @@
   "group": "Metrik · woff2",
   "name": "Hiçbir glif satır kutusundan taşmıyor",
   "ok": true,
-  "detail": "en yüksek 926, en alçak -200"
+  "detail": "en yüksek 929, en alçak -200"
  },
  {
   "style": "Bold",
@@ -1537,7 +1607,7 @@
   "group": "Metrik · ortak",
   "name": "Rakamlar eşit genişlikte (sayaç titremez)",
   "ok": true,
-  "detail": "600"
+  "detail": "616"
  },
  {
   "style": "Bold",
@@ -1640,16 +1710,16 @@
  {
   "style": "Bold",
   "group": "Shaping · ttf",
-  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "name": "AV, Ta, Yo, LT tek tek sıkışıyor",
   "ok": true,
-  "detail": "[True, True, True, True, True]"
+  "detail": "[True, True, True, True]"
  },
  {
   "style": "Bold",
   "group": "Shaping · ttf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "5063 → 4947"
+  "detail": "5119 → 5009"
  },
  {
   "style": "Bold",
@@ -1661,6 +1731,13 @@
  {
   "style": "Bold",
   "group": "Shaping · ttf",
+  "name": "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri",
+  "ok": true,
+  "detail": "[['K', 'Idotaccent', 'one'], ['K', 'Idotaccent.ss01', 'one.pnum']]"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · ttf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
@@ -1668,16 +1745,16 @@
  {
   "style": "Bold",
   "group": "Shaping · otf",
-  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "name": "AV, Ta, Yo, LT tek tek sıkışıyor",
   "ok": true,
-  "detail": "[True, True, True, True, True]"
+  "detail": "[True, True, True, True]"
  },
  {
   "style": "Bold",
   "group": "Shaping · otf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "5063 → 4947"
+  "detail": "5119 → 5009"
  },
  {
   "style": "Bold",
@@ -1689,9 +1766,37 @@
  {
   "style": "Bold",
   "group": "Shaping · otf",
+  "name": "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri",
+  "ok": true,
+  "detail": "[['K', 'Idotaccent', 'one'], ['K', 'Idotaccent.ss01', 'one.pnum']]"
+ },
+ {
+  "style": "Bold",
+  "group": "Shaping · otf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Bold",
+  "group": "Metrik · ortak",
+  "name": "1 rakamının iki yanı dengeli ve dar (en çok 105 birim)",
+  "ok": true,
+  "detail": "(71, 71)"
+ },
+ {
+  "style": "Bold",
+  "group": "Hinting",
+  "name": "TTF: tüm harf ve rakamlarda hint var",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Bold",
+  "group": "Hinting",
+  "name": "OTF: hizalama bölgeleri ve gövde hintleri var",
+  "ok": true,
+  "detail": "[]"
  },
  {
   "style": "Bold",
@@ -1705,7 +1810,7 @@
   "group": "Dosya",
   "name": "TTF imzası gerçek",
   "ok": true,
-  "detail": "34000 bayt"
+  "detail": "51584 bayt"
  },
  {
   "style": "Display",
@@ -1719,7 +1824,7 @@
   "group": "Dosya",
   "name": "OTF imzası gerçek",
   "ok": true,
-  "detail": "27676 bayt"
+  "detail": "36376 bayt"
  },
  {
   "style": "Display",
@@ -1733,7 +1838,7 @@
   "group": "Dosya",
   "name": "WOFF2 imzası gerçek",
   "ok": true,
-  "detail": "12304 bayt"
+  "detail": "19780 bayt"
  },
  {
   "style": "Display",
@@ -1894,7 +1999,7 @@
   "group": "Unicode",
   "name": "Üç format aynı eşleşmeyi taşıyor",
   "ok": true,
-  "detail": "174 kod noktası"
+  "detail": "175 kod noktası"
  },
  {
   "style": "Display",
@@ -2207,16 +2312,16 @@
  {
   "style": "Display",
   "group": "Shaping · ttf",
-  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "name": "AV, Ta, Yo, LT tek tek sıkışıyor",
   "ok": true,
-  "detail": "[True, True, True, True, True]"
+  "detail": "[True, True, True, True]"
  },
  {
   "style": "Display",
   "group": "Shaping · ttf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "5244 → 5090"
+  "detail": "5324 → 5176"
  },
  {
   "style": "Display",
@@ -2228,6 +2333,13 @@
  {
   "style": "Display",
   "group": "Shaping · ttf",
+  "name": "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri",
+  "ok": true,
+  "detail": "[['K', 'Idotaccent', 'one'], ['K', 'Idotaccent.ss01', 'one.pnum']]"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · ttf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
@@ -2235,16 +2347,16 @@
  {
   "style": "Display",
   "group": "Shaping · otf",
-  "name": "₺1, $1, AV, Ta, Yo tek tek sıkışıyor",
+  "name": "AV, Ta, Yo, LT tek tek sıkışıyor",
   "ok": true,
-  "detail": "[True, True, True, True, True]"
+  "detail": "[True, True, True, True]"
  },
  {
   "style": "Display",
   "group": "Shaping · otf",
   "name": "Kerning etkin (AVTaYoLT)",
   "ok": true,
-  "detail": "5244 → 5090"
+  "detail": "5324 → 5176"
  },
  {
   "style": "Display",
@@ -2256,9 +2368,37 @@
  {
   "style": "Display",
   "group": "Shaping · otf",
+  "name": "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri",
+  "ok": true,
+  "detail": "[['K', 'Idotaccent', 'one'], ['K', 'Idotaccent.ss01', 'one.pnum']]"
+ },
+ {
+  "style": "Display",
+  "group": "Shaping · otf",
   "name": "Ayrıştırılmış Unicode (NFD) doğru birleşiyor",
   "ok": true,
   "detail": "Ccedilla Gbreve Idotaccent Odieresis Scedilla Udieresis ccedilla gbreve odieresis scedilla udieresis acircumflex icircumflex"
+ },
+ {
+  "style": "Display",
+  "group": "Metrik · ortak",
+  "name": "1 rakamının iki yanı dengeli ve dar (en çok 105 birim)",
+  "ok": true,
+  "detail": "(60, 60)"
+ },
+ {
+  "style": "Display",
+  "group": "Hinting",
+  "name": "TTF: tüm harf ve rakamlarda hint var",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "style": "Display",
+  "group": "Hinting",
+  "name": "OTF: hizalama bölgeleri ve gövde hintleri var",
+  "ok": true,
+  "detail": "[]"
  },
  {
   "style": "Display",
@@ -2272,7 +2412,7 @@
   "group": "Aile",
   "name": "Dört ağırlık aynı karakterleri içeriyor",
   "ok": true,
-  "detail": "174"
+  "detail": "175"
  },
  {
   "style": "Aile",
@@ -2280,6 +2420,13 @@
   "name": "Dikey metrikler aynı (ağırlık değişince satır kaymaz)",
   "ok": true,
   "detail": "{(960, -240, 0)}"
+ },
+ {
+  "style": "Aile",
+  "group": "Aile",
+  "name": "Rakam genişliği dört ağırlıkta aynı",
+  "ok": true,
+  "detail": "{616}"
  },
  {
   "style": "Aile",

@@ -4,6 +4,7 @@
     python scripts/build_fonts.py
 """
 import os
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -13,21 +14,21 @@ sys.path.insert(0, str(ROOT / "sources"))
 EPOCH = 1798070400  # fixed timestamp: identical sources give identical files
 os.environ["SOURCE_DATE_EPOCH"] = str(EPOCH)
 
+import ttfautohint  # noqa: E402
 from fontTools.agl import AGL2UV  # noqa: E402
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString  # noqa: E402
 from fontTools.fontBuilder import FontBuilder  # noqa: E402
 from fontTools.pens.cu2quPen import Cu2QuPen  # noqa: E402
 from fontTools.pens.t2CharStringPen import T2CharStringPen  # noqa: E402
 from fontTools.pens.ttGlyphPen import TTGlyphPen  # noqa: E402
-from fontTools.ttLib import TTFont, newTable  # noqa: E402
-from fontTools.ttLib.tables.ttProgram import Program  # noqa: E402
+from fontTools.ttLib import TTFont  # noqa: E402
 
 import geom  # noqa: E402
 import kerning  # noqa: E402
 import tape  # noqa: E402
 
 UPM, ASCENT, DESCENT = 1000, 960, -240
-VERSION = "1.200"
+VERSION = "1.300"
 FAMILY = "Farmevi Sans"
 CAP_HEIGHT, X_HEIGHT = 700, 520
 # style -> (position between the Regular and Display masters, usWeightClass)
@@ -57,7 +58,9 @@ def names(style):
 
 EXTRA = {"periodcentered": [0xB7, 0x2219], "hyphen": [0x2D, 0xAD, 0x2010, 0x2011], "space": [0x20, 0xA0],
          "uni20BA": [0x20BA], "dotlessj": [0x237], "minus": [0x2212], "slash": [0x2F],
-         "cedilla": [0xB8], "fraction": [0x2044]}
+         "cedilla": [0xB8], "fraction": [0x2044],
+         "Idotaccent.ss01": [0xE000],  # also reachable in engines without OpenType features
+         "one.pnum": []}
 
 
 def assemble(style="Display"):
@@ -84,12 +87,37 @@ def notdef():
     return geom.minus(geom.rect(60, 0, 540, 700), geom.rect(150, 90, 450, 610)), 600
 
 
+def unicodes(n):
+    return EXTRA[n] if n in EXTRA else [AGL2UV[n]]
+
+
 def cmap_for(names):
     cm = {}
     for n in names:
-        for u in EXTRA.get(n) or [AGL2UV[n]]:
+        for u in unicodes(n):
             cm[u] = n
     return cm
+
+
+def hint_zones(t):
+    """Alignment zones and typical stem weights for the CFF hinter."""
+    vv, hh = round(90 + 78 * t), round(76 + 50 * t)
+    return dict(BlueValues=[-12, 0, 520, 532, 700, 712, 748, 757], OtherBlues=[-196, -184],
+                StdVW=vv, StdHW=hh, StemSnapV=[vv, round(98 + 88 * t)], StemSnapH=[hh, round(84 + 64 * t)])
+
+
+def hint(path):
+    """Fit stems and heights to the pixel grid for low-resolution screens."""
+    tmp = path.with_suffix(".tmp" + path.suffix)
+    if path.suffix == ".ttf":
+        ttfautohint.ttfautohint(in_file=str(path), out_file=str(tmp), no_info=True, hinting_range_min=8,
+                                hinting_range_max=48, hinting_limit=120)
+    else:
+        subprocess.run(["otfautohint", "-p", "1", "-o", str(tmp), str(path)], check=True, capture_output=True)
+    f = TTFont(tmp, recalcTimestamp=False)
+    f["head"].created = f["head"].modified = EPOCH + 2082844800
+    f.save(path)
+    tmp.unlink()
 
 
 def build(kind, style, data, order, cmap, fea):
@@ -115,7 +143,7 @@ def build(kind, style, data, order, cmap, fea):
         ymax, ymin = (f(getattr(glyf[n], a, 0) for n in order) for f, a in ((max, "yMax"), (min, "yMin")))
     else:
         fb.setupCFF(meta["psName"], {"FullName": meta["fullName"], "FamilyName": FAMILY, "Weight": CFF_WEIGHT[weight],
-                                     "version": VERSION, "Notice": meta["copyright"]}, drawn, {})
+                                     "version": VERSION, "Notice": meta["copyright"]}, drawn, hint_zones(STYLES[style][0]))
         bb = {n: drawn[n].calcBounds(None) or (0, 0, 0, 0) for n in order}
         lsb = {n: round(b[0]) for n, b in bb.items()}
         ymax, ymin = round(max(b[3] for b in bb.values())), round(min(b[1] for b in bb.values()))
@@ -141,22 +169,17 @@ def build(kind, style, data, order, cmap, fea):
     f["head"].macStyle = 1 if style == "Bold" else 0
     f.recalcTimestamp = False
     addOpenTypeFeaturesFromString(f, fea)
-    if kind == "ttf":  # unhinted: smooth rendering at every size
-        gasp = f["gasp"] = newTable("gasp")
-        gasp.version, gasp.gaspRange = 1, {0xFFFF: 0xF}
-        prep = f["prep"] = newTable("prep")
-        prep.program = Program()
-        prep.program.fromAssembly(["PUSHW[]", "511", "SCANCTRL[]", "PUSHB[]", "4", "SCANTYPE[]"])
     path = ROOT / "fonts" / kind / f"FarmeviSans-{style}.{kind}"
     path.parent.mkdir(parents=True, exist_ok=True)
     f.save(path)
+    hint(path)
     return path
 
 
 def build_style(style):
     data = assemble(style)
     data[".notdef"] = notdef()
-    glyphs = sorted((n for n in data if n != ".notdef"), key=lambda n: (EXTRA.get(n) or [AGL2UV[n]])[0])
+    glyphs = sorted((n for n in data if n != ".notdef"), key=lambda n: (unicodes(n) or [0xF000])[0])
     order = [".notdef"] + glyphs
     cmap = cmap_for(glyphs)
     fea = kerning.features(data, STYLES[style][0])

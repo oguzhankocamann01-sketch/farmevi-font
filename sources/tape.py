@@ -76,6 +76,7 @@ def accents(marks, lift, pads):
     acc("Gbreve", "G", "breve", 14)
     acc("gbreve", "g", "breve", 0)
     acc("Idotaccent", "I", "dotaccent", 0, dot)
+    acc("Idotaccent.ss01", "I", "leaf", 0, 0)
     for b in "OUAE":
         acc(b + "dieresis", b, "dieresis")
     for b in "ouae":

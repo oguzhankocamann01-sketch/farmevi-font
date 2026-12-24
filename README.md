@@ -2,7 +2,7 @@
 
 Official custom typeface for Farmevi by TOMGE.
 
-FARMEVİ mobil oyunu için TOMGE bünyesinde üretilen özgün font ailesi. **Sürüm 1.200.** Display onaylandı; Regular, Medium ve Bold tasarım onayı bekliyor.
+FARMEVİ mobil oyunu için TOMGE bünyesinde üretilen özgün font ailesi. **Sürüm 1.300**, onay bekliyor.
 
 ![Örnek](docs/specimen.png)
 
@@ -17,6 +17,11 @@ Her ağırlık `fonts/ttf` (oyun motoru, Android, iOS, Windows), `fonts/otf` (ta
 
 Font dosyaları renk taşımaz; rengi oyun verir. Koyu temada yazı rengi saf beyazdır (`#FFFFFF`); sarı ve kahverengi kullanılmaz.
 
+## Seçenekler
+
+- **Yapraklı İ:** `font-feature-settings: "ss01"`; OpenType özelliği desteklemeyen oyun motorunda U+E000 karakteri (ör. `FARMEV\uE000`). Yalnızca logo ve başlık için; arama ve ekran okuyucu bu karakteri İ olarak tanımaz.
+- **Dar 1:** `font-feature-settings: "pnum"`. Sayaçlarda kullanmayın.
+
 ## Yeniden üretim
 
 ```sh
@@ -26,6 +31,7 @@ python scripts/build_preview.py    # preview/index.html
 python scripts/specimen.py         # docs/specimen.png
 python tests/test_fonts.py         # docs/test-results.*
 node tests/test_preview.js         # playwright gerekir
+python scripts/similarity.py /tmp/ofl   # docs/similarity.md, internet gerekir
 ```
 
 Aynı kaynaklar bayt bayt aynı font dosyalarını verir.

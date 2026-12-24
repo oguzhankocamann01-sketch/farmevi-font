@@ -102,7 +102,7 @@ footer{font-size:15px}
 <path fill="#3f9f4f" d="M0 500c260-70 500-50 700-20s360-20 500-40v160H0z"/>
 <path fill="#27343c" d="M400 380h34v220h-34zM766 380h34v220h-34z"/>
 <path fill="#062412" d="M296 140h608l22 26-14 236-20 20H308l-20-18-14-240z"/><path fill="url(#wd)" d="M296 128h608l22 26-14 236-20 20H308l-20-18-14-240z"/><g stroke="#27343c" stroke-width="4"><path d="M284 222h634M288 316h624"/></g>
-<text x="600" y="276" text-anchor="middle" font-size="132" stroke="#062412" stroke-width="16" stroke-linejoin="round" paint-order="stroke">FARMEVİ</text>
+<text x="600" y="276" text-anchor="middle" font-size="132" stroke="#062412" stroke-width="16" stroke-linejoin="round" paint-order="stroke" style="font-feature-settings:'ss01'">FARMEVİ</text>
 <path fill="#123f8c" d="M418 316h364l-16 34 16 36H418l16-36z"/><path fill="#1c63d6" d="M418 308h364l-16 34 16 36H418l16-36z"/><text x="600" y="359" text-anchor="middle" font-size="45" >Sans</text>
 <g fill="#17803a"><path d="M0 600c10-60 30-90 60-110-10 40-10 70 0 110zM60 600c0-40 20-70 50-90-14 40-14 60-8 90zM1200 600c-10-60-30-90-60-110 10 40 10 70 0 110zM1140 600c0-40-20-70-50-90 14 40 14 60 8 90z"/></g>
 </svg></header>
@@ -121,7 +121,7 @@ Level Up!</textarea>
 <label><span>Harf aralığı <output id="oT"></output></span><input id="track" type="range" min="-40" max="120" value="0"></label>
 <label><span>Satır aralığı <output id="oL"></output></span><input id="lead" type="range" min="90" max="180" value="120"></label></div>
 <div class="chips" id="bg" role="group" aria-label="Arka plan"></div>
-<div class="chips" id="opt" role="group" aria-label="Seçenekler"><button id="fx" aria-pressed="false">Oyun efekti (CSS)</button><button id="kern" aria-pressed="true">Kerning</button></div>
+<div class="chips" id="opt" role="group" aria-label="Seçenekler"><button id="fx" aria-pressed="false">Oyun efekti (CSS)</button><button id="kern" aria-pressed="true">Kerning</button><button id="leaf" aria-pressed="false">Yapraklı İ</button><button id="pnum" aria-pressed="false">Dar 1</button></div>
 <div class="chips" id="pre" role="group" aria-label="Hazır metinler"></div>
 <p>Oyun efektindeki renk, kontur ve gölge yalnızca bu sayfanın stilidir; font dosyası düz vektör harfler içerir.</p>
 </div></section>
@@ -172,13 +172,14 @@ const T=$('text');let ground='koyu';
 const draw=()=>{T.style.fontSize=$('size').value+'px';T.style.letterSpacing=$('track').value/1000+'em';T.style.lineHeight=$('lead').value/100;
   $('oS').textContent=$('size').value+' px';$('oT').textContent=$('track').value;$('oL').textContent=(+$('lead').value/100).toFixed(2);
   T.style.fontKerning=$('kern').getAttribute('aria-pressed')==='true'?'normal':'none';
+  const on=i=>+($(i).getAttribute('aria-pressed')==='true');T.style.fontFeatureSettings=`"ss01" ${on('leaf')},"pnum" ${on('pnum')}`;
   T.className=ground+($('fx').getAttribute('aria-pressed')==='true'?' fx':'')};
 for(const i of['size','track','lead'])$(i).addEventListener('input',draw);
-for(const i of['fx','kern'])$(i).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()});
+for(const i of['fx','kern','leaf','pnum'])$(i).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()});
 const G=[['koyu','Siyah'],['beyaz','Beyaz'],['cim','Yeşil'],['mavi','Mavi']];
 $('bg').innerHTML=G.map(([k,n],i)=>`<button id="bg-${k}" data-k="${k}" aria-pressed="${!i}">${n}</button>`).join('');
 $('bg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ground=b.dataset.k;press($('bg'),b);draw()}});
-const P=['Market','Hasat Et','Seviye Atladın!','Harvest','Shop','Level Up!','ÇĞIİÖŞÜ çğıiöşü','₺1.250,99  $4.99  €3,49  £2','Pijamalı hasta yağız şoföre çabucak güvendi.','The quick brown fox jumps over the lazy dog.'];
+const P=['Market','Hasat Et','Seviye Atladın!','Harvest','Shop','Level Up!','ÇĞIİÖŞÜ çğıiöşü','11:11 · 1.110.111','₺1.250,99  $4.99  €3,49  £2','Pijamalı hasta yağız şoföre çabucak güvendi.','The quick brown fox jumps over the lazy dog.'];
 $('pre').innerHTML=P.map((t,i)=>`<button id="pre-${i}">${esc(t.length>24?t.slice(0,22)+'…':t)}</button>`).join('');
 $('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.value=P[b.id.slice(4)];T.dispatchEvent(new Event('input',{bubbles:true}))}});
 if(innerWidth<600)$('size').value=38;

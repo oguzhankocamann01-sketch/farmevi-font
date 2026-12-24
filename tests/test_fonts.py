@@ -152,13 +152,13 @@ def test_style(style):
     ref = fonts["ttf"].getBestCmap()
     check("Unicode", "Üç format aynı eşleşmeyi taşıyor", all(f.getBestCmap() == ref for f in fonts.values()), f"{len(ref)} kod noktası")
     from fontTools.agl import toUnicode
-    alias = {0xA0: " ", 0xAD: "-", 0x2010: "-", 0x2011: "-", 0x2219: "·"}
+    alias = {0xA0: " ", 0xAD: "-", 0x2010: "-", 0x2011: "-", 0x2219: "·", 0xE000: "İ"}
     bad = [hex(u) for u, n in ref.items() if toUnicode(n) != alias.get(u, chr(u))
            and n not in ("minus", "dotlessj", "fraction")]
     check("Unicode", "Glif adı ile kod noktası uyumlu", not bad, bad)
     tr = {"ı": "dotlessi", "İ": "Idotaccent", "i": "i", "I": "I", "ğ": "gbreve", "Ş": "Scedilla", "₺": "uni20BA"}
     check("Unicode", "Türkçe kritik eşleşmeler (ı/i, I/İ, ğ, Ş, ₺)", all(ref[ord(k)] == v for k, v in tr.items()))
-    orphans = set(fonts["ttf"].getGlyphOrder()) - set(ref.values()) - {".notdef"}
+    orphans = set(fonts["ttf"].getGlyphOrder()) - set(ref.values()) - {".notdef", "one.pnum"}
     check("Unicode", "Erişilemeyen glif yok", not orphans, orphans)
 
     for kind in ("ttf", "otf"):
@@ -227,14 +227,29 @@ def test_style(style):
     sfnt = {k: FILES[k].read_bytes() for k in ("ttf", "otf")}
     for kind, raw in sfnt.items():
         k_on, k_off = (sum(shape(raw, "AVTaYoLT", {"kern": v})[1]) for v in (True, False))
-        gaps = [shape(raw, t, {"kern": True})[1][0] < shape(raw, t, {"kern": False})[1][0] for t in ("₺1", "$1", "AV", "Ta", "Yo")]
-        check(f"Shaping · {kind}", "₺1, $1, AV, Ta, Yo tek tek sıkışıyor", all(gaps), gaps)
+        gaps = [shape(raw, t, {"kern": True})[1][0] < shape(raw, t, {"kern": False})[1][0] for t in ("AV", "Ta", "Yo", "LT")]
+        check(f"Shaping · {kind}", "AV, Ta, Yo, LT tek tek sıkışıyor", all(gaps), gaps)
         check(f"Shaping · {kind}", "Kerning etkin (AVTaYoLT)", k_on < k_off, f"{k_off} → {k_on}")
         g, _ = shape(raw, "fifıfl", lang="tr")
         check(f"Shaping · {kind}", "fi/fı Türkçede ayrık kalıyor", g == ["f", "i", "f", "dotlessi", "f", "l"], g)
+        g = [shape(raw, "Kİ1", {"ss01": v, "pnum": v})[0] for v in (False, True)]
+        check(f"Shaping · {kind}", "Yapraklı İ (ss01) ve dar 1 (pnum) seçenekleri", g == [["K", "Idotaccent", "one"], ["K", "Idotaccent.ss01", "one.pnum"]], g)
         nfd = unicodedata.normalize("NFD", "ÇĞİÖŞÜçğöşüâî")
         g, _ = shape(raw, nfd)
         check(f"Shaping · {kind}", "Ayrıştırılmış Unicode (NFD) doğru birleşiyor", ".notdef" not in g and len(g) == 13, " ".join(g))
+
+    ink = b("one")
+    check("Metrik · ortak", "1 rakamının iki yanı dengeli ve dar (en çok 105 birim)", ink[0] <= 105 and hm["one"][0] - ink[2] <= 105, (ink[0], hm["one"][0] - ink[2]))
+    t, o = fonts["ttf"], fonts["otf"]["CFF "].cff.topDictIndex[0]
+    bare = [n for n in t.getGlyphOrder() if n in ref.values() and n != "space" and not getattr(t["glyf"][n], "program", None)]
+    check("Hinting", "TTF: tüm harf ve rakamlarda hint var", "fpgm" in t and not set(bare) & {ref[ord(c)] for c in "ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZabcçdefgğhıijklmnoöpqrsştuüvwxyz0123456789"}, bare)
+    cs = o.CharStrings
+    soft = []
+    for n in t.getGlyphOrder():
+        cs[n].decompile()
+        if n not in ("space", ".notdef") and not {"hstem", "vstem", "hstemhm", "vstemhm"} & {x for x in cs[n].program if isinstance(x, str)}:
+            soft.append(n)
+    check("Hinting", "OTF: hizalama bölgeleri ve gövde hintleri var", len(o.Private.BlueValues) >= 6 and len(soft) < 25, soft)
 
     # collisions in every letter pair, kerning included
     sys.path.insert(0, str(ROOT / "sources"))
@@ -269,6 +284,8 @@ def main():
     check("Aile", "Dört ağırlık aynı karakterleri içeriyor", all(f["ttf"].getBestCmap() == ref for f in fam.values()), len(ref))
     metric = {tuple(getattr(f["ttf"]["hhea"], k) for k in ("ascent", "descent", "lineGap")) for f in fam.values()}
     check("Aile", "Dikey metrikler aynı (ağırlık değişince satır kaymaz)", len(metric) == 1, metric)
+    digits = {f["ttf"]["hmtx"][ref[ord(c)]][0] for f in fam.values() for c in "0123456789"}
+    check("Aile", "Rakam genişliği dört ağırlıkta aynı", len(digits) == 1, digits)
     lighter = []
     ink = {s: {n: abs(outline_area(f["otf"], n)) for n in ref.values()} for s, f in fam.items()}
     for a, b in zip(list(STYLES), list(STYLES)[1:]):
