@@ -1,6 +1,6 @@
 # Farmevi Sans 1.300: üretim raporu
 
-Durum: Display 1.100'de onaylandı; **1.300 düzeltmeleri dört ağırlıkta da onay bekliyor.**
+Durum: **dört ağırlık da onaylandı** (24 Aralık 2026).
 
 ## Üretilenler
 

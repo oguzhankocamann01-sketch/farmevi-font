@@ -2,7 +2,7 @@
 
 Official custom typeface for Farmevi by TOMGE.
 
-FARMEVİ mobil oyunu için TOMGE bünyesinde üretilen özgün font ailesi. **Sürüm 1.300**, onay bekliyor.
+FARMEVİ mobil oyunu için TOMGE bünyesinde üretilen özgün font ailesi. **Sürüm 1.300, tasarım onaylandı.**
 
 ![Örnek](docs/specimen.png)
 
